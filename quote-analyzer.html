@@ -25,14 +25,17 @@
   <meta property="og:image:height" content="640">
   <meta name="twitter:card" content="summary_large_image">
 
+  <link rel="canonical" href="https://kouaider.com/quote-analyzer.html">
+
   <!-- Fonts / CSS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/font-awesome/css/font-awesome.min.css">
-  <link rel="stylesheet" href="css/style.css?v=20261022">
+  <link rel="stylesheet" href="css/style.css?v=20261218">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <nav id="navbar">
     <div class="nav-container">
@@ -50,7 +53,7 @@
     </div>
   </nav>
 
-  <main>
+  <main id="main">
     <section class="tool-hero">
       <div class="container">
         <span class="section-tag">AI Tool</span>
@@ -84,7 +87,7 @@
           <h3 class="qa-label">Where should we send the teardown?</h3>
           <form id="qaForm" novalidate>
             <div class="qa-emailrow">
-              <input type="email" id="qaEmail" placeholder="you@practice.com" required autocomplete="email">
+              <input type="email" id="qaEmail" placeholder="you@practice.com" aria-label="Email address" required autocomplete="email">
               <button type="submit" class="btn btn-primary" id="qaSubmit">Analyze my quote</button>
             </div>
             <p class="qa-error" id="qaFormError" hidden></p>
@@ -118,14 +121,14 @@
     </div>
   </footer>
 
-  <script src="js/pdf.min.js"></script>
+  <script src="js/pdf.min.js?v=20261218"></script>
   <script src="js/main.js?v=20261018"></script>
   <script>
   (function () {
     'use strict';
     if (window.pdfjsLib) {
       pdfjsLib.GlobalWorkerOptions.workerSrc =
-        'js/pdf.worker.min.js';
+        'js/pdf.worker.min.js?v=20261218';
     }
 
     var drop = document.getElementById('qaDrop');

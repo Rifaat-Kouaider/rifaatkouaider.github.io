@@ -20,11 +20,12 @@
 
 - [IT Health Check](https://kouaider.com/it-health-check.html): 7-question assessment giving medical practices an honest read on their technology, with scored tiers and recommendations. Results can be emailed.
 - [Cost of Doing Nothing](https://kouaider.com/roi-calculator.html): ROI calculator estimating what IT friction and downtime cost a practice per year.
-- [Ransomware Response Sheet](https://kouaider.com/ransomware-response.html): One-page emergency sheet — the first five calls to make when ransomware hits a practice. Printable PDF: https://kouaider.com/ransomware-response-sheet.pdf
+- [Ransomware Response Sheet](https://kouaider.com/ransomware-response.html): One-page emergency sheet — the first five calls to make when ransomware hits a practice.
+- [Quote Analyzer](https://kouaider.com/quote-analyzer.html): Upload a vendor quote (PDF) and get a plain-English teardown — what each line means, what's overpriced, what's missing, and the red flags.
 
 ## Podcast
 
-- [Kouaider Briefing](https://worker-1.rifaat-kouaider.workers.dev/feed): Weekly podcast — each blog post as a short narrated episode.
+- [Kouaider Briefing](https://worker-1.rifaat-kouaider.workers.dev/feed): Podcast episodes on healthcare technology topics. New episodes are paused for now; the existing episodes remain available.
 
 ## About
 

@@ -25,14 +25,17 @@
   <meta property="og:image:height" content="640">
   <meta name="twitter:card" content="summary_large_image">
 
+  <link rel="canonical" href="https://kouaider.com/ransomware-response.html">
+
   <!-- Fonts / CSS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/font-awesome/css/font-awesome.min.css">
-  <link rel="stylesheet" href="css/style.css?v=20261022">
+  <link rel="stylesheet" href="css/style.css?v=20261218">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <nav id="navbar">
     <div class="nav-container">
@@ -50,7 +53,7 @@
     </div>
   </nav>
 
-  <main>
+  <main id="main">
     <section class="tool-hero rp-hero">
       <div class="container">
         <span class="section-tag">Emergency Sheet</span>
@@ -140,7 +143,7 @@
       <h3 id="leadTitle">Get the PDF</h3>
       <p>Enter your email and the download starts right away.</p>
       <form id="leadForm" novalidate>
-        <input type="email" id="leadEmail" placeholder="you@practice.com" required autocomplete="email">
+        <input type="email" id="leadEmail" placeholder="you@practice.com" aria-label="Email address" required autocomplete="email">
         <button type="submit" class="btn btn-primary" id="leadSubmit">Send me the PDF</button>
         <p class="modal-note" id="leadMsg"></p>
       </form>

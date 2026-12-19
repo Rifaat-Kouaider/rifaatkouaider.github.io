@@ -19,3 +19,5 @@ Allow: /
 
 User-agent: Google-Extended
 Allow: /
+
+Sitemap: https://kouaider.com/sitemap.xml
