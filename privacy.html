@@ -32,7 +32,37 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/font-awesome/css/font-awesome.min.css">
-  <link rel="stylesheet" href="css/style.css?v=202612220">
+  <link rel="stylesheet" href="css/style.css?v=202612221">
+
+  <!-- Google Analytics (GA4), gated by California privacy choices / GPC -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function () {
+      var optedOut = false;
+      try { optedOut = localStorage.getItem('kouaider_privacy_optout') === '1'; } catch (e) {}
+      var gpc = navigator.globalPrivacyControl === true;
+      window.__kouaiderPrivacyOptOut = optedOut || gpc;
+      window.__kouaiderGpc = gpc;
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: window.__kouaiderPrivacyOptOut ? 'denied' : 'granted'
+      });
+      if (window.__kouaiderPrivacyOptOut) return; // Do not load GA at all after opt-out / GPC.
+      var script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-YNMH8P6FTJ';
+      document.head.appendChild(script);
+      gtag('js', new Date());
+      gtag('config', 'G-YNMH8P6FTJ', {
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+        restricted_data_processing: true
+      });
+    })();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -84,11 +114,11 @@
         <p>Also, common sense: don't upload anything with patient information in it. A vendor quote shouldn't have any. If it does, redact it first.</p>
 
         <h2>Analytics and cookies</h2>
-        <p>The homepage uses Google Analytics to count visits and see which pages people read. It sets first-party cookies with an identifier and collects page, device, browser, and approximate location data. The tool pages don't run analytics. I don't run ads, Google Signals and ad personalization are off, and I don't sell visitor data or share it for cross-context behavioral advertising. If you opt out below, or your browser sends a Global Privacy Control signal, Google Analytics does not load.</p>
+        <p>This site uses Google Analytics on the homepage, About page, this privacy page, and the tool pages to count visits and see which pages and tools people use. It sets first-party cookies with an identifier and collects page, device, browser, and approximate location data. Analytics events record actions like booking clicks and tool submissions, never the contents of a form, quote, or message. I don't run ads, Google Signals and ad personalization are off, and I don't sell visitor data or share it for cross-context behavioral advertising. If you opt out below, or your browser sends a Global Privacy Control signal, Google Analytics does not load.</p>
 
         <h2 id="california-privacy-choices">California privacy choices</h2>
         <p>We follow California privacy standards voluntarily, whether or not the California Consumer Privacy Act (CCPA), as amended by the California Privacy Rights Act (CPRA), currently applies to a business of our size. This section is the notice for California residents.</p>
-        <p><strong>What we collect and why.</strong> In the last 12 months, the categories collected through this site are identifiers and contact information you submit (name, email, practice or organization); commercial or professional information in your message or vendor quote; internet activity from homepage analytics (pages viewed, device and browser information, cookie identifiers, and approximate location); and the contents of messages and quote text you choose to send. Sources are you and your browser. Purposes are replying to you, providing the tools and results you request, operating and securing the site, and measuring homepage use. We do not collect sensitive personal information through this site, and patient information should never be submitted.</p>
+        <p><strong>What we collect and why.</strong> In the last 12 months, the categories collected through this site are identifiers and contact information you submit (name, email, practice or organization); commercial or professional information in your message or vendor quote; internet activity from site analytics (pages viewed, tool and booking clicks, device and browser information, cookie identifiers, and approximate location); and the contents of messages and quote text you choose to send. Sources are you and your browser. Purposes are replying to you, providing the tools and results you request, operating and securing the site, and measuring site and tool use. We do not collect sensitive personal information through this site, and patient information should never be submitted.</p>
         <p><strong>Disclosure, sale, and sharing.</strong> We disclose information to service providers that operate the site and tools: Formspree, Resend, Cloudflare, Google Analytics, and GitHub, only for the purposes above. We do not sell personal information. We do not share personal information for cross-context behavioral advertising. Because analytics identifiers can be treated broadly under California law, we still provide the opt-out below; using it prevents Google Analytics from loading on this browser.</p>
         <p><strong>Your rights.</strong> California residents may request to know or access personal information we hold, delete it, correct inaccuracies, opt out of sale or sharing, limit use of sensitive personal information if any is ever collected, and not be discriminated against for exercising these rights. Email <a href="mailto:rifaat@kouaider.com">rifaat@kouaider.com</a> to make a request. We may need to verify your identity before acting on access, deletion, or correction requests; an authorized agent may submit a request with proof of authorization. We aim to confirm receipt within 10 business days and respond within 45 calendar days, with notice if more time is allowed and needed.</p>
         <div class="privacy-choice-box">
@@ -103,7 +133,7 @@
         <p>The site is hosted on GitHub Pages. The tools and podcast feed run on Cloudflare Workers. Like any host, they keep standard server logs, including IP addresses, for security and reliability. I use those logs only to keep the tools working and stop abuse, for example rate limiting repeated submissions.</p>
 
         <h2>Who else touches your data</h2>
-        <p>Only the services that make the site work: Formspree for the contact form, Resend for tool emails, Cloudflare for the tool server and quote analysis, Google for homepage analytics, and GitHub for hosting. Each handles data under its own privacy policy. Nobody gets your information for marketing.</p>
+        <p>Only the services that make the site work: Formspree for the contact form, Resend for tool emails, Cloudflare for the tool server and quote analysis, Google for site analytics, and GitHub for hosting. Each handles data under its own privacy policy. Nobody gets your information for marketing.</p>
 
         <h2>How long I keep things</h2>
         <p>Emails you send me, and the notifications the tools send me, stay in my inbox like any other business email. I keep them while they're useful for our conversation and delete them when they're not. Quote text is not kept at all, as described above. If you want something deleted sooner, ask.</p>
@@ -133,6 +163,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=202612220"></script>
+  <script src="js/main.js?v=202612221"></script>
 </body>
 </html>

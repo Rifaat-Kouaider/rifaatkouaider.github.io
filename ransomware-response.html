@@ -32,7 +32,37 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/font-awesome/css/font-awesome.min.css">
-  <link rel="stylesheet" href="css/style.css?v=202612220">
+  <link rel="stylesheet" href="css/style.css?v=202612221">
+
+  <!-- Google Analytics (GA4), gated by California privacy choices / GPC -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function () {
+      var optedOut = false;
+      try { optedOut = localStorage.getItem('kouaider_privacy_optout') === '1'; } catch (e) {}
+      var gpc = navigator.globalPrivacyControl === true;
+      window.__kouaiderPrivacyOptOut = optedOut || gpc;
+      window.__kouaiderGpc = gpc;
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: window.__kouaiderPrivacyOptOut ? 'denied' : 'granted'
+      });
+      if (window.__kouaiderPrivacyOptOut) return; // Do not load GA at all after opt-out / GPC.
+      var script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-YNMH8P6FTJ';
+      document.head.appendChild(script);
+      gtag('js', new Date());
+      gtag('config', 'G-YNMH8P6FTJ', {
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+        restricted_data_processing: true
+      });
+    })();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -166,7 +196,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=202612220"></script>
+  <script src="js/main.js?v=202612221"></script>
   <script>
   (function () {
     var modal = document.getElementById('leadModal');

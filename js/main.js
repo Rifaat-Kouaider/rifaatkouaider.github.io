@@ -98,6 +98,15 @@
     });
   });
 
+  // Tool submission events: form id only, never form contents.
+  document.addEventListener('submit', (e) => {
+    const tools = { qaForm: 'quote_analyzer', leadForm: 'ransomware_sheet', quizEmailForm: 'it_health_check' };
+    const tool = tools[e.target && e.target.id];
+    if (tool && typeof gtag === 'function' && !window.__kouaiderPrivacyOptOut) {
+      gtag('event', 'tool_submit', { event_category: 'conversion', tool: tool });
+    }
+  });
+
   const form    = document.getElementById('contact-form');
   const success = document.getElementById('form-success');
   const formError = document.getElementById('form-error');
@@ -613,7 +622,7 @@
         ? 'Opt-Out Request Honored. Your browser sent a Global Privacy Control signal, so Google Analytics is blocked on this browser.'
         : stored
           ? 'Opt-Out Request Honored. Google Analytics is blocked on this browser.'
-          : 'You have not opted out on this browser. Google Analytics may run on the homepage.';
+          : 'You have not opted out on this browser. Google Analytics may run on this site.';
     }
     if (outBtn) {
       outBtn.hidden = optedOut;
