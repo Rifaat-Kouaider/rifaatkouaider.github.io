@@ -136,9 +136,13 @@
   if (progress) {
     const updateProgress = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.transform = 'scaleX(' + (max > 0 ? window.scrollY / max : 0) + ')';
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      progress.style.setProperty('--p', ratio);
+      const marker = progress.querySelector('.sp-marker');
+      if (marker) marker.style.transform = 'translate3d(0,' + (ratio * (progress.clientHeight - 7)) + 'px,0)';
     };
     window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress, { passive: true });
     updateProgress();
   }
 
