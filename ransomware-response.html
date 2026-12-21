@@ -197,7 +197,7 @@
           if (!res.ok) throw new Error((res.d && res.d.error) || 'Something went wrong.');
           close();
           var a = document.createElement('a');
-          a.href = 'ransomware-response-sheet.pdf';
+          a.href = 'files/ransomware-response-sheet.pdf';
           a.download = 'ransomware-response-sheet.pdf';
           document.body.appendChild(a);
           a.click();
