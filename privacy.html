@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Privacy | Rifaat Kouaider</title>
+  <meta name="description" content="What kouaider.com collects, what it does not, and how the free tools handle your information. Plain English, no legalese wall.">
+  <meta name="author" content="Rifaat Kouaider">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Favicons -->
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="safari-pinned-tab.svg" color="#1B4FFF">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#0A0A0A">
+
+  <!-- Social -->
+  <meta property="og:title" content="Privacy | Rifaat Kouaider">
+  <meta property="og:description" content="What this site collects, what it does not, and how the free tools handle your information.">
+  <meta property="og:url" content="https://kouaider.com/privacy.html">
+  <meta property="og:image" content="https://kouaider.com/og-image.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="canonical" href="https://kouaider.com/privacy.html">
+
+  <!-- Fonts / CSS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/font-awesome/css/font-awesome.min.css">
+  <link rel="stylesheet" href="css/style.css?v=20261218">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">Rifaat<span>.</span></a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#contact" class="nav-cta">Get in Touch</a></li>
+      </ul>
+      <button class="nav-hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="tool-hero">
+      <div class="container">
+        <span class="section-tag">Privacy</span>
+        <h1>What this site collects.<br>And what it doesn't.</h1>
+        <p>Short version: I collect what you type into a form, I use it to reply or send what you asked for, and I don't sell it. Details below, in plain English.</p>
+        <p>Last updated December 20, 2026.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container container-narrow">
+
+        <h2>The contact form</h2>
+        <p>When you send the contact form, I get your name, email, practice or organization (if you add it), the service you picked, and your message. The form runs through Formspree, a form service that passes the submission to my inbox. I use it to reply to you. That's it.</p>
+
+        <h2>IT Health Check</h2>
+        <p>Your answers stay in your browser while you take the quiz. If you ask for your results by email, your email address and your score are sent to my server, which emails your results to you and sends me a copy so I know someone used the tool. Your individual answers are not sent.</p>
+
+        <h2>Cost of Doing Nothing calculator</h2>
+        <p>The math runs entirely in your browser. Nothing you enter is sent anywhere.</p>
+
+        <h2>Ransomware Response Sheet</h2>
+        <p>If you download the PDF, I ask for your email first. It gets sent to my server, which emails you the download link and sends me a note that someone downloaded it. I may follow up once to ask if it helped. No newsletter, no list.</p>
+
+        <h2>Quote Analyzer</h2>
+        <p>This one matters, so here is exactly what happens. Your PDF never leaves your browser as a file. The text is read out of it on your device, first 10 pages. When you hit analyze, that extracted text, your email, and the quote type you picked are sent to my server. The server passes the quote text to Cloudflare Workers AI to produce the analysis, emails the analysis to you, and sends me a short summary: your email, the vendor type, the total found, and the verdict. Not the raw quote.</p>
+        <p>I don't store your quote. There is no database behind the tool. The text exists in memory while the analysis runs, then it's gone. One honest caveat: the text does pass through Cloudflare's systems to be analyzed, and the results email passes through Resend, my email service. Those providers handle data under their own privacy policies.</p>
+        <p>Also, common sense: don't upload anything with patient information in it. A vendor quote shouldn't have any. If it does, redact it first.</p>
+
+        <h2>Analytics and cookies</h2>
+        <p>The homepage uses Google Analytics to count visits and see which pages people read. It sets cookies and collects standard usage data under Google's privacy policy. The tool pages don't run analytics. I don't run ads and I don't sell visitor data.</p>
+
+        <h2>Hosting and logs</h2>
+        <p>The site is hosted on GitHub Pages. The tools and podcast feed run on Cloudflare Workers. Like any host, they keep standard server logs, including IP addresses, for security and reliability. I use those logs only to keep the tools working and stop abuse, for example rate limiting repeated submissions.</p>
+
+        <h2>Who else touches your data</h2>
+        <p>Only the services that make the site work: Formspree for the contact form, Resend for tool emails, Cloudflare for the tool server and quote analysis, Google for homepage analytics, and GitHub for hosting. Each handles data under its own privacy policy. Nobody gets your information for marketing.</p>
+
+        <h2>How long I keep things</h2>
+        <p>Emails you send me, and the notifications the tools send me, stay in my inbox like any other business email. I keep them while they're useful for our conversation and delete them when they're not. Quote text is not kept at all, as described above. If you want something deleted sooner, ask.</p>
+
+        <h2>Your choices</h2>
+        <p>Want to know what I have on you, or want it deleted? Email me at <a href="mailto:rifaat@kouaider.com">rifaat@kouaider.com</a> and I'll take care of it. No forms, no runaround.</p>
+
+        <h2>Changes</h2>
+        <p>If a tool starts collecting something new, this page gets updated before or when it ships, and the date at the top changes.</p>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <span>&copy; <span id="year">2026</span> Rifaat Kouaider</span>
+        <div class="footer-links">
+          <a href="privacy.html">Privacy</a>
+          <a href="https://www.linkedin.com/in/rifaatk/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa fa-linkedin"></i></a>
+          <a href="https://github.com/Rifaat-Kouaider" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa fa-github"></i></a>
+          <a href="mailto:rifaat@kouaider.com" aria-label="Email"><i class="fa fa-envelope"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=20261018"></script>
+</body>
+</html>
