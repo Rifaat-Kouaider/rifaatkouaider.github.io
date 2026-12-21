@@ -1903,3 +1903,62 @@ footer {
 @media (max-width: 480px) {
   .about-image-wrap { max-width: 300px; }
 }
+
+/* Full-bleed + foldable (Dec 20 2026): backgrounds edge-to-edge,
+   content in readable measure, safe areas respected.
+   Root cause of black strip on foldable: no viewport-fit=cover,
+   so Safari letterboxed the page inside the side-rail safe area. */
+:root{
+  --safe-l:env(safe-area-inset-left,0px);
+  --safe-r:env(safe-area-inset-right,0px);
+  --safe-t:env(safe-area-inset-top,0px);
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --gutter:clamp(20px,4vw,40px);
+}
+html{background:var(--black)}
+body{overflow-x:clip}
+/* content measure, gutters grow into safe areas instead of letterbox */
+.container,.nav-container{
+  padding-left:max(var(--gutter),var(--safe-l));
+  padding-right:max(var(--gutter),var(--safe-r));
+}
+.tool-shell,.blog-list,.post{
+  padding-left:max(var(--gutter),var(--safe-l));
+  padding-right:max(var(--gutter),var(--safe-r));
+}
+/* fixed nav bleeds, content clears notch/rail */
+#navbar{padding-top:calc(28px + var(--safe-t))}
+#navbar.scrolled{padding-top:calc(16px + var(--safe-t))}
+/* hero bleeds under browser chrome, dynamic viewport for fold continuity */
+.hero{
+  min-height:100svh;
+  min-height:100dvh;
+  padding-left:max(var(--gutter),var(--safe-l));
+  padding-right:max(var(--gutter),var(--safe-r));
+  padding-bottom:calc(80px + var(--safe-b));
+}
+footer{padding-bottom:calc(32px + var(--safe-b))}
+/* fluid type: smooth across unfold, no breakpoint jump */
+.section-header h2{font-size:clamp(30px,4.2vw,42px)}
+.hero p{font-size:clamp(16px,1.6vw,18px)}
+.section-header{margin-bottom:clamp(40px,6vw,64px)}
+/* 44px touch targets */
+.nav-hamburger{padding:10px;margin:-6px}
+.footer-links a{display:inline-flex;align-items:center;min-height:44px}
+.btn{min-height:48px}
+/* medium window 600-839 (unfolded portrait trap): two columns, not stretched phone */
+@media (min-width:600px) and (max-width:839px){
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .wf-panel-grid{grid-template-columns:1fr 1fr}
+  .wf-panels-path{display:none}
+  .stats-band{grid-template-columns:1fr 1fr}
+  .hero{padding-top:calc(120px + var(--safe-t))}
+}
+/* seam guard: keep centered CTAs/forms off the hinge */
+@media (horizontal-viewport-segments:2){
+  .container,.nav-container{
+    padding-left:max(var(--gutter),var(--safe-l));
+    padding-right:max(var(--gutter),var(--safe-r));
+  }
+  .tools-cta,.hero-cta{justify-content:flex-start}
+}
