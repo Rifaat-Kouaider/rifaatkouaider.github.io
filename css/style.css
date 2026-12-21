@@ -1893,3 +1893,13 @@ footer {
 @media (min-width:641px) and (max-width:1020px){.hero-panel{max-width:640px;margin:0 auto;width:100%}}
 @media (horizontal-viewport-segments:2){.container{padding-left:max(24px,env(viewport-segment-left 0 0));padding-right:max(24px,calc(100vw - env(viewport-segment-right 1 0)))}}
 @media (min-width:600px) and (max-width:960px){.ai-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* Portrait cap: About grid collapses to 1 column ≤960px and the
+   square portrait is width:100%, so it renders 670-840px wide
+   unfolded and full-bleed on phones. Cap + center below desktop. */
+@media (max-width: 960px) {
+  .about-image-wrap { max-width: 340px; margin: 0 auto; width: 100%; }
+}
+@media (max-width: 480px) {
+  .about-image-wrap { max-width: 300px; }
+}
