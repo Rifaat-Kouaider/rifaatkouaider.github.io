@@ -1988,7 +1988,7 @@ footer{padding-bottom:calc(32px + var(--safe-b))}
  background-size:64px 64px;
  -webkit-mask-image:radial-gradient(ellipse 80% 62% at 50% 0%,black,transparent 72%);mask-image:radial-gradient(ellipse 80% 62% at 50% 0%,black,transparent 72%)}
 .section-tag{position:relative;padding-left:34px}
-.section-tag::before{content:'';position:absolute;left:16px;top:50%;width:8px;height:8px;margin-top:-4px;background:var(--blue);transform:rotate(45deg)}
+.section-tag::before{content:'';position:absolute;left:16px;top:50%;width:8px;height:8px;margin-top:-4px;background:var(--blue)}
 .section-header{text-align:left}
 .section-header p{margin-left:0}
 .proof-light .section-header{text-align:left}
