@@ -1822,27 +1822,26 @@ footer {
 .wf-times{position:relative;display:inline-block;min-width:52px;text-align:right}
 .wf-times span{position:absolute;right:0;top:0;opacity:0;white-space:nowrap}
 .wf-times span:first-child{position:static;opacity:1}
-.workflow-section.is-live .wf-live-dot{animation:livePulse 2s ease-in-out infinite}
+.workflow-section .wf-live-dot{animation:livePulse 2s ease-in-out infinite}
 /* Front desk (7.2s): highlight sweeps the completed checks, call time keeps advancing */
-.workflow-section.is-live .wf-panel-front .wf-row{animation:wfRowActive 7.2s ease-in-out infinite;animation-delay:var(--d,0s)}
-.workflow-section.is-live .wf-times span{animation:wfTime 21.6s ease-in-out infinite}
-.workflow-section.is-live .wf-times span:nth-child(2){animation-delay:7.2s}
-.workflow-section.is-live .wf-times span:nth-child(3){animation-delay:14.4s}
+.workflow-section .wf-panel-front .wf-row{animation:wfRowActive 7.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+.workflow-section .wf-times span{animation:wfTime 21.6s ease-in-out infinite}
+.workflow-section .wf-times span:nth-child(2){animation-delay:7.2s}
+.workflow-section .wf-times span:nth-child(3){animation-delay:14.4s}
 /* Scheduling (9s): slots keep filling as new appointments land, rows stay done */
-.workflow-section.is-live .wf-slot{animation:wfSlot 9s ease-in-out infinite;animation-delay:var(--d,0s)}
-.workflow-section.is-live .wf-panel-sched .wf-row{animation:wfRowActive 9s ease-in-out infinite;animation-delay:calc(var(--d,0s) + 2.4s)}
+.workflow-section .wf-slot{animation:wfSlot 9s ease-in-out infinite;animation-delay:var(--d,0s)}
+.workflow-section .wf-panel-sched .wf-row{animation:wfRowActive 9s ease-in-out infinite;animation-delay:calc(var(--d,0s) + 2.4s)}
 /* Visit note (6s): lines keep being drafted/edited, caret blinks, pill stays */
-.workflow-section.is-live .wf-note i{animation:wfNoteEdit 6s ease-in-out infinite;transform-origin:left}
-.workflow-section.is-live .wf-note i:nth-child(2){animation-delay:1.1s}
-.workflow-section.is-live .wf-note i:nth-child(3){animation-delay:2.2s}
-.workflow-section.is-live .wf-note i:nth-child(4){animation-delay:3.3s}
-.workflow-section.is-live .wf-caret{animation:wfCaret 1.1s steps(1) infinite}
-.workflow-section.is-live .wf-pill{animation:wfPill 6s ease-in-out infinite}
+.workflow-section .wf-note i{animation:wfNoteEdit 6s ease-in-out infinite;transform-origin:left}
+.workflow-section .wf-note i:nth-child(2){animation-delay:1.1s}
+.workflow-section .wf-note i:nth-child(3){animation-delay:2.2s}
+.workflow-section .wf-note i:nth-child(4){animation-delay:3.3s}
+.workflow-section .wf-caret{animation:wfCaret 1.1s steps(1) infinite}
+.workflow-section .wf-pill{animation:wfPill 6s ease-in-out infinite}
 /* Claim (8.4s): bar stays full with a processing shine, steps alternate emphasis */
-.workflow-section.is-live .wf-claim-fill::after{animation:wfShine 8.4s ease-in-out infinite}
-.workflow-section.is-live .wf-panel-claim .wf-row{animation:wfRowActive 8.4s ease-in-out infinite;animation-delay:var(--d,0s)}
-.workflow-section.is-live .wf-claim-steps span{animation:wfStepActive 8.4s ease-in-out infinite;animation-delay:var(--d,0s)}
-.workflow-section:hover .wf-panel *, .workflow-section:focus-within .wf-panel *{animation-play-state:paused!important}
+.workflow-section .wf-claim-fill::after{animation:wfShine 8.4s ease-in-out infinite}
+.workflow-section .wf-panel-claim .wf-row{animation:wfRowActive 8.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.workflow-section .wf-claim-steps span{animation:wfStepActive 8.4s ease-in-out infinite;animation-delay:var(--d,0s)}
 @keyframes wfRowActive{0%,100%{background:transparent}6%,20%{background:rgba(27,79,255,.14)}30%{background:transparent}}
 @keyframes wfTime{0%,30%{opacity:1}33.3%,96%{opacity:0}100%{opacity:1}}
 @keyframes wfSlot{0%,12%{background:transparent;border-color:rgba(255,255,255,.14)}24%,78%{background:var(--blue);border-color:var(--blue)}92%,100%{background:transparent;border-color:rgba(255,255,255,.14)}}
@@ -2021,3 +2020,12 @@ footer{padding-bottom:calc(32px + var(--safe-b))}
  .btn::after{display:none}
  .tool-card,.service-card,.tool-icon,.service-icon,.tool-link{transition:none}
 }
+
+/* Contact typewriter headline (Gradient Labs-inspired, brand blue) */
+.tw-heading{font-size:clamp(40px,6.2vw,76px);line-height:1.08;letter-spacing:-.02em;font-weight:800;margin:22px 0 26px;min-height:2.16em}
+.tw-heading-contact{font-size:clamp(38px,4.6vw,58px)}
+.tw-phrase{color:var(--blue)}
+.tw-caret{display:inline-block;width:4px;height:.92em;margin-left:6px;vertical-align:-.08em;background:var(--blue);animation:twBlink 1.05s steps(1) infinite}
+@keyframes twBlink{0%,55%{opacity:1}56%,100%{opacity:0}}
+@media(max-width:640px){.tw-heading{min-height:2.16em}}
+@media(prefers-reduced-motion:reduce){.tw-caret{animation:none}}

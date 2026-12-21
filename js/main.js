@@ -272,15 +272,31 @@
   })();
 
 
-  // ── Workflow card loops run only while section is on screen ──
+  // ── Workflow panels animate continuously (CSS loops, no on-screen gate) ──
+
+
+  // ── Closing typewriter: rotating workflow phrase ──
   (function () {
-    var sec = document.getElementById('workflow');
-    if (!sec || !('IntersectionObserver' in window)) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { sec.classList.toggle('is-live', e.isIntersecting); });
-    }, { threshold: 0.15 });
-    io.observe(sec);
+    var el = document.getElementById('twPhrase');
+    if (!el) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; // static first phrase
+    var phrases = ['front desk', 'scheduling', 'prior auth', 'claims'];
+    var pi = 0, ci = phrases[0].length, deleting = true;
+    function tick() {
+      var word = phrases[pi];
+      if (deleting) {
+        ci--;
+        el.textContent = word.slice(0, ci);
+        if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; setTimeout(tick, 380); return; }
+        setTimeout(tick, 34);
+      } else {
+        word = phrases[pi]; ci++;
+        el.textContent = word.slice(0, ci);
+        if (ci === word.length) { deleting = true; setTimeout(tick, 1750); return; }
+        setTimeout(tick, 62);
+      }
+    }
+    setTimeout(tick, 1750);
   })();
 
   // ── Footer year ──
