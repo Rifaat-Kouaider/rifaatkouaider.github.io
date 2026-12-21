@@ -254,15 +254,16 @@
     syncToggle(); show(0); start();
   })();
 
-  // ── Workflow diagram lights on scroll ──
+
+  // ── Workflow card loops run only while section is on screen ──
   (function () {
-    var d = document.getElementById('wfDiagram');
-    if (!d) return;
-    if (!('IntersectionObserver' in window)) { d.classList.add('is-lit'); return; }
+    var sec = document.getElementById('workflow');
+    if (!sec || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { d.classList.add('is-lit'); io.disconnect(); } });
-    }, { threshold: 0.25 });
-    io.observe(d);
+      entries.forEach(function (e) { sec.classList.toggle('is-live', e.isIntersecting); });
+    }, { threshold: 0.15 });
+    io.observe(sec);
   })();
 
   // ── Footer year ──
