@@ -154,9 +154,21 @@
     const heroSection = waveCanvas.closest('.hero');
     const handoffCanvas = document.getElementById('heroHandoff');
     const hctx = handoffCanvas ? handoffCanvas.getContext('2d') : null;
-    let hp = 0, hFade = 1, railPos = null, bp = 0, bp2 = 0;
+    let hp = 0, hFade = 1, railPos = null, bp = 0, bp2 = 0, branchActive = false;
     const stackGrid = document.querySelector('.stack-grid');
     const stackRoute = document.querySelector('.stack-route');
+    // Rail branches: one labeled node per section, Gradient Labs grammar in
+    // brand blue. Line grows inboard from the rail across the section divider
+    // to the container edge; solid/dot-stream behind the frontier, dotted
+    // ahead; node + label light when the frontier arrives. Scroll-scrubbed
+    // 1:1 and reversible. Footer branch terminates as the footer divider.
+    const branchDefs = [
+      ['tools', '01 · LIVE TOOLS'], ['ai', '02 · HEALTHCARE AI'],
+      ['workflow', '03 · WORKFLOW'], ['proof', '04 · PROOF'],
+      ['services', '05 · SERVICES'], ['trust', '06 · HOW WE WORK'],
+      ['about', '07 · ABOUT'], ['faq', '08 · FAQ'], ['contact', '09 · CONTACT']
+    ].map(([id, label]) => ({ el: document.getElementById(id), label })).filter(b => b.el);
+    const footerEl = document.querySelector('footer');
     const reducedWave = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let WW = 0, WH = 0, wt = 0, waveVisible = true;
     const node = { x: 0, y: 0 };
@@ -208,7 +220,7 @@
       }
       hctx.setTransform(d, 0, 0, d, 0, 0);
       hctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-      if (reducedWave) return;
+      if (reducedWave) { drawSectionBranches(true); return; }
       if (hp > 0.001 && railPos) {
       const hr = heroSection.getBoundingClientRect();
       const p0 = { x: node.x, y: hr.top + node.y };
@@ -251,6 +263,7 @@
       hctx.beginPath(); hctx.arc(tip.x, tip.y, 2.6, 0, 7); hctx.fill();
       }
       drawBranches();
+      drawSectionBranches(false);
     };
     // Stack branches: rail expands left into the grid route as the section
     // arrives, and the route returns to the rail at its end. Same dot-stream
@@ -303,15 +316,102 @@
       drawBranch({ x: rx, y: entry.y }, entry, bp, fadeFor(entry.y));
       drawBranch(exitP, { x: rx, y: exitP.y }, bp2, fadeFor(exitP.y));
     };
+
+    const drawSectionBranches = (staticMode) => {
+      if (!hctx) return;
+      const vw = window.innerWidth, vh = window.innerHeight;
+      const rail = document.getElementById('scrollProgress');
+      const rx = rail ? rail.getBoundingClientRect().left + 3.5 : vw - 16;
+      const mobile = vw <= 560;
+      let anyVisible = false;
+      const drawOne = (y, xEnd, label, light, rawOverride) => {
+        if (y < -30 || y > vh + 30) return;
+        anyVisible = true;
+        const raw = staticMode ? 1 : (rawOverride !== undefined ? rawOverride : Math.min(1, Math.max(0, (vh * 0.88 - y) / (vh * 0.38))));
+        const prog = raw * raw * (3 - 2 * raw); // smoothstep, reversible
+        const xFront = rx + (xEnd - rx) * prog;
+        // dotted ahead: faint dots along the full branch
+        for (let x = rx; x >= xEnd; x -= 13) {
+          hctx.beginPath(); hctx.arc(x, y, 1.1, 0, 7);
+          hctx.fillStyle = light ? 'rgba(27,79,255,.20)' : 'rgba(140,155,185,.20)';
+          hctx.fill();
+        }
+        if (prog > 0.001) {
+          // solid settled line behind frontier
+          hctx.beginPath(); hctx.moveTo(rx, y); hctx.lineTo(xFront, y);
+          hctx.strokeStyle = 'rgba(27,79,255,.55)'; hctx.lineWidth = 1; hctx.stroke();
+          // flowing dot-stream on the revealed segment
+          if (!staticMode) for (let x = rx; x >= xFront; x -= 13) {
+            const t = (rx - x) / Math.max(1, rx - xEnd);
+            const flow = 0.75 + 0.25 * Math.sin(wt * 3.2 - t * 22);
+            hctx.beginPath(); hctx.arc(x, y, 2.2 - 0.9 * t, 0, 7);
+            hctx.fillStyle = 'rgba(122,165,255,' + ((0.3 + 0.6 * t) * flow) + ')'; hctx.fill();
+          }
+          // junction node on the rail
+          hctx.fillStyle = 'rgba(122,165,255,.9)';
+          hctx.beginPath(); hctx.arc(rx, y, 3, 0, 7); hctx.fill();
+          // frontier glow while expanding
+          if (!staticMode && prog < 0.999) {
+            const tg = hctx.createRadialGradient(xFront, y, 0, xFront, y, 22);
+            tg.addColorStop(0, 'rgba(27,79,255,.5)'); tg.addColorStop(1, 'rgba(27,79,255,0)');
+            hctx.fillStyle = tg; hctx.beginPath(); hctx.arc(xFront, y, 22, 0, 7); hctx.fill();
+            hctx.fillStyle = 'rgba(190,212,255,.95)';
+            hctx.beginPath(); hctx.arc(xFront, y, 2.5, 0, 7); hctx.fill();
+          }
+        }
+        // inboard diamond node + label: dim until frontier arrives, then lit
+        const lit = prog >= 0.999;
+        const nodeA = lit ? 1 : 0.3 + 0.4 * prog;
+        hctx.save(); hctx.translate(xEnd, y); hctx.rotate(Math.PI / 4);
+        if (lit) { hctx.shadowColor = 'rgba(27,79,255,.8)'; hctx.shadowBlur = 10; }
+        hctx.fillStyle = 'rgba(27,79,255,' + nodeA + ')';
+        hctx.fillRect(-4, -4, 8, 8); hctx.restore();
+        if (label) {
+          hctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+          try { hctx.letterSpacing = '2px'; } catch (e) {}
+          hctx.textBaseline = 'middle';
+          if (mobile) { // label sits left of the short branch, right-aligned
+            hctx.textAlign = 'right';
+            hctx.fillStyle = light ? 'rgba(20,40,120,' + (lit ? .9 : .45) + ')'
+                                   : 'rgba(160,180,220,' + (lit ? .95 : .45) + ')';
+            hctx.fillText(label, xEnd - 14, y);
+          } else {
+            hctx.textAlign = 'left';
+            hctx.fillStyle = light ? 'rgba(20,40,120,' + (lit ? .9 : .45) + ')'
+                                   : 'rgba(160,180,220,' + (lit ? .95 : .45) + ')';
+            hctx.fillText(label, xEnd + 16, y - 15);
+          }
+          try { hctx.letterSpacing = '0px'; } catch (e) {}
+        }
+      };
+      branchDefs.forEach(b => {
+        const r = b.el.getBoundingClientRect();
+        const y = r.top + (mobile ? 34 : 52);
+        let xEnd;
+        if (mobile) xEnd = rx - 64; // short branch; label carries the meaning
+        else {
+          const c = b.el.querySelector('.container');
+          xEnd = c ? c.getBoundingClientRect().left + 40 : vw * 0.08;
+        }
+        drawOne(y, xEnd, b.label, b.el.classList.contains('proof-light'));
+      });
+      if (footerEl) { // terminus: rail turns horizontal as the footer divider
+        const fr = footerEl.getBoundingClientRect();
+        const rem = document.documentElement.scrollHeight - vh - window.scrollY;
+        drawOne(fr.top + 2, mobile ? 20 : 40, '', false,
+                Math.min(1, Math.max(0, 1 - rem / (vh * 0.55))));
+      }
+      branchActive = anyVisible;
+    };
     const waveLoop = () => {
-      if (!document.hidden && (waveVisible || hp > 0.001 || bp > 0.001 || bp2 > 0.001)) { wt += 0.016; if (waveVisible) drawWave(); drawStream(); }
+      if (!document.hidden && (waveVisible || hp > 0.001 || bp > 0.001 || bp2 > 0.001 || branchActive)) { wt += 0.016; if (waveVisible) drawWave(); drawStream(); }
       requestAnimationFrame(waveLoop);
     };
     sizeWave(); drawWave();
     if (!reducedWave) requestAnimationFrame(waveLoop);
     new IntersectionObserver(e => { waveVisible = e[0].isIntersecting; }).observe(waveCanvas);
     const updateHandoff = () => {
-      if (reducedWave) return;
+      if (reducedWave) { drawStream(); return; }
       const hr = heroSection.getBoundingClientRect();
       const exit = -hr.top / (hr.height * 0.55);
       const rawHp = Math.min(1, Math.max(0, (exit - 0.08) / 0.87));
