@@ -106,8 +106,8 @@ header{position:fixed;inset:0 0 auto 0;z-index:100;backdrop-filter:blur(14px);-w
   radial-gradient(900px 480px at 82% 18%,rgba(27,79,255,.14),transparent 62%),
   radial-gradient(700px 420px at 8% 90%,rgba(27,79,255,.07),transparent 60%),var(--bg)}
 .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(120,150,220,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(120,150,220,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 90% 70% at 50% 30%,#000 30%,transparent 78%);-webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 30%,#000 30%,transparent 78%)}
-#wave{position:absolute;inset:auto 0 0 0;width:100%;height:340px;pointer-events:none}
-.hero-grid{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
+#wave{position:absolute;inset:auto 0 0 0;width:100%;height:340px;pointer-events:none;z-index:0}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
 .tag{white-space:nowrap;max-width:100%;display:inline-flex;align-items:center;gap:9px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;letter-spacing:.18em;color:#8fb0ff;border:1px solid rgba(27,79,255,.4);background:var(--blue-soft);padding:6px 12px 6px 10px;border-radius:999px;text-transform:uppercase}
 .tag::before{content:"";width:7px;height:7px;flex:none;background:var(--blue)}
 h1{font-size:clamp(38px,5.4vw,64px);line-height:1.06;letter-spacing:-.025em;font-weight:800;margin:24px 0 20px;text-shadow:0 2px 30px rgba(5,7,13,.8)}
@@ -115,15 +115,12 @@ h1 .accent{color:#6f97ff}
 .lede{font-size:clamp(16.5px,1.6vw,19px);color:var(--muted);max-width:36em}
 .lede strong{color:var(--text);font-weight:600}
 .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
-.trust{margin-top:22px;font-size:13.5px;color:var(--faint)}
+.trust{position:relative;z-index:2;margin-top:22px;font-size:13.5px;line-height:1.55;color:var(--muted);text-shadow:0 1px 10px rgba(5,7,13,.95),0 0 24px rgba(5,7,13,.92)}
 .portrait-card{position:relative;border:1px solid var(--line);border-radius:22px;padding:14px;background:rgba(10,14,26,.55);backdrop-filter:blur(8px)}
 .portrait-card::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid rgba(27,79,255,.55);border-radius:22px;z-index:-1}
 .portrait-card img{width:100%;height:auto;aspect-ratio:4/4.4;object-fit:cover;object-position:top center;border-radius:14px;display:block}
 .portrait-meta{display:flex;justify-content:space-between;align-items:center;padding:14px 6px 4px;font-size:13px;color:var(--muted)}
 .portrait-meta b{color:var(--text);font-size:14.5px}
-.live{display:inline-flex;align-items:center;gap:7px;font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.14em;color:#8fb0ff}
-.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 10px var(--blue);animation:pulse 2.4s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 .float-card{position:absolute;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--muted);background:rgba(10,14,26,.82);border:1px solid var(--line);border-radius:10px;padding:8px 12px;backdrop-filter:blur(6px);animation:floaty 9s ease-in-out infinite;z-index:2}
 .float-card b{display:block;color:var(--text);font-size:12px}
 .float-card .cat{color:#8fb0ff;letter-spacing:.14em;font-size:9.5px}
@@ -196,8 +193,9 @@ h2{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.022em;line-height:1.12;font
 .ai-card h3{font-size:16.5px;margin-bottom:8px}
 .ai-card p{color:var(--muted);font-size:14.5px}
 /* capabilities + lab */
-.caps{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch}
-.cap{display:inline-flex;align-items:center;justify-content:center;text-align:center;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:10px 18px;font-size:14.5px;line-height:1.35;font-weight:500;transition:border-color .2s,background .2s}
+.caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px;align-items:stretch}
+.cap{display:flex;align-items:center;justify-content:flex-start;text-align:left;min-height:54px;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:12px 18px;font-size:14.5px;line-height:1.35;font-weight:500;transition:border-color .2s,background .2s}
+.cap:hover{border-color:rgba(27,79,255,.55);background:var(--panel2)}
 .cap:hover{border-color:var(--blue);background:var(--blue-soft)}
 .lab{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:40px}
 .lab p{color:var(--muted);font-size:16px}
@@ -242,7 +240,6 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--faint);f
   .hero-grid{grid-template-columns:1.18fr .82fr;gap:36px}
   .portrait-card{max-width:none}
   .portrait-meta{flex-wrap:wrap;gap:4px 12px}
-  .live{white-space:nowrap}
   h1{font-size:clamp(36px,5vw,52px)}
   .lede{font-size:16.5px}
   .about-grid,.contact-grid{grid-template-columns:1fr 1fr;gap:36px}
@@ -253,6 +250,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--faint);f
   .stat:nth-child(odd){border-left:1px solid var(--line);padding-left:16px}
   .stat:first-child{border-left:none;padding-left:0}
   .float-card{display:none}
+  #wave{height:240px}
   .nav{gap:18px}
   .nav nav{gap:18px}
   .nav nav a{font-size:14px;white-space:nowrap}
@@ -320,7 +318,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--faint);f
     </div>
     <div class="portrait-card">
       <img src="images/profilepic.jpg" alt="Portrait of Rifaat Kouaider" width="800" height="800">
-      <div class="portrait-meta"><span><b>Rifaat Kouaider</b><br>Product Owner, healthcare technology</span><span class="live">WORKFLOWS RUNNING</span></div>
+      <div class="portrait-meta"><span><b>Rifaat Kouaider</b><br>Product Owner, healthcare technology</span></div>
     </div>
   </div>
 </div>
@@ -490,7 +488,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--faint);f
       <span class="cap">HIPAA-aware systems work</span>
       <span class="cap">Workflow automation and AI agents</span>
       <span class="cap">Healthcare revenue cycle (ModMed, 835 files, Sage, QuickBooks)</span>
-      <span class="cap">Process improvement (Six Sigma, ITIL)</span>
+      <span class="cap">Process improvement</span>
     </div>
 
     <div style="height:56px"></div>
@@ -708,7 +706,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--faint);f
       ctx.fillStyle = "#dbe7ff"; ctx.beginPath(); ctx.arc(nx, ny, 3, 0, 6.283); ctx.fill();
       ctx.fillStyle = "rgba(143,176,255,.9)";
       ctx.font = "10px ui-monospace, Menlo, monospace";
-      ctx.fillText("PRACTICE WORKFLOWS / RUNNING", nx - 74, ny - 26);
+      ctx.fillText("PRACTICE WORKFLOWS / RUNNING", nx - 74, (W >= 641 && W <= 1100) ? ny + 36 : ny - 26);
     }
     if (reduced) { draw(); }
     else {
