@@ -222,6 +222,49 @@
     update();
   })();
 
+
+  // ── Hero rotating practice tasks ──
+  (function () {
+    var panel = document.getElementById('heroPanel');
+    if (!panel) return;
+    var tasks = panel.querySelectorAll('.wf-task');
+    var bars = panel.querySelectorAll('.wf-bar');
+    var stage = document.getElementById('heroStage');
+    var toggle = document.getElementById('wfToggle');
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var i = 0, timer = null, paused = reduced;
+    function show(n) {
+      i = (n + tasks.length) % tasks.length;
+      tasks.forEach(function (el, k) { el.classList.toggle('is-active', k === i); });
+      bars.forEach(function (el, k) { el.classList.toggle('is-on', k <= i); });
+      if (stage) stage.textContent = tasks[i].getAttribute('data-stage');
+    }
+    function start() { if (!paused && !timer) timer = setInterval(function () { show(i + 1); }, 2800); }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function syncToggle() {
+      toggle.textContent = paused ? 'Play' : 'Pause';
+      toggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    }
+    toggle.addEventListener('click', function () { paused = !paused; syncToggle(); paused ? stop() : start(); });
+    panel.addEventListener('mouseenter', stop);
+    panel.addEventListener('mouseleave', start);
+    panel.addEventListener('focusin', stop);
+    panel.addEventListener('focusout', start);
+    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+    syncToggle(); show(0); start();
+  })();
+
+  // ── Workflow diagram lights on scroll ──
+  (function () {
+    var d = document.getElementById('wfDiagram');
+    if (!d) return;
+    if (!('IntersectionObserver' in window)) { d.classList.add('is-lit'); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { d.classList.add('is-lit'); io.disconnect(); } });
+    }, { threshold: 0.25 });
+    io.observe(d);
+  })();
+
   // ── Footer year ──
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();

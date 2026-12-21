@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="css/font-awesome/css/font-awesome.min.css">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="css/style.css?v=202612202">
+  <link rel="stylesheet" href="css/style.css?v=202612203">
 
   <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-YNMH8P6FTJ"></script>
@@ -324,7 +324,7 @@
        HERO
   ====================================================== -->
   <section id="home" class="hero">
-    <div class="hero-content">
+    <div class="hero-content hero-grid"><div class="hero-copy">
       <span class="hero-tag">AI for Medical Practices</span>
       <h1>AI that <span class="blue">works</span><br>in a real practice.</h1>
       <p>Healthcare AI, built and supported by people who know how practices actually run. We help practices pick, deploy, and actually use AI tools for phones, scheduling, transcription, and the admin work eating your staff's day. The tools on this page are live. Try one before you talk to us.</p>
@@ -332,7 +332,31 @@
         <a href="https://calendar.app.google/5jmAEC9iNyP2JvKG6" target="_blank" rel="noopener" class="btn btn-primary" data-ga-event="book_call_click" data-ga-location="hero">Book a 20-minute call</a>
         <a href="quote-analyzer.html" class="btn btn-secondary" data-ga-event="tool_click" data-ga-tool="quote_analyzer" data-ga-location="hero">Try the Quote Analyzer</a>
       </div>
-      <p class="hero-trust">50+ practices supported <span aria-hidden="true">&middot;</span> 4 live tools on this site <span aria-hidden="true">&middot;</span> No patient data in any tool</p>
+      <p class="hero-trust">50+ practices supported <span aria-hidden="true">&middot;</span> 3 live AI tools on this site <span aria-hidden="true">&middot;</span> No patient data in any tool</p>
+      </div>
+      <div class="hero-panel" id="heroPanel" aria-label="Examples of practice tasks AI tools can handle">
+        <div class="hero-panel-head"><span class="mono-label">Practice workflow</span><span class="hero-panel-live"><span class="live-dot" aria-hidden="true"></span>Work getting done</span></div>
+        <p class="hero-panel-stage mono-label" id="heroStage">Patient access</p>
+        <ul class="wf-tasks" id="wfTasks">
+            <li class="wf-task is-active" data-stage="Patient access"><span class="wf-check" aria-hidden="true"><i class="fa fa-check"></i></span><span class="wf-task-text"><strong>Patient call answered, appointment booked</strong><small>After-hours call handled, visit on the schedule.</small></span></li>
+            <li class="wf-task" data-stage="Patient access"><span class="wf-check" aria-hidden="true"><i class="fa fa-check"></i></span><span class="wf-task-text"><strong>Referral received, chart created, patient contacted</strong><small>No referral sitting in a fax pile.</small></span></li>
+            <li class="wf-task" data-stage="Before the visit"><span class="wf-check" aria-hidden="true"><i class="fa fa-check"></i></span><span class="wf-task-text"><strong>Insurance eligibility verified</strong><small>Copay and deductible known before check-in.</small></span></li>
+            <li class="wf-task" data-stage="Before the visit"><span class="wf-check" aria-hidden="true"><i class="fa fa-check"></i></span><span class="wf-task-text"><strong>Intake forms sent and completed</strong><small>Forms done before the patient walks in.</small></span></li>
+            <li class="wf-task" data-stage="Before the visit"><span class="wf-check" aria-hidden="true"><i class="fa fa-check"></i></span><span class="wf-task-text"><strong>Prior auth packet assembled and submitted</strong><small>Documentation gathered, ready for staff review.</small></span></li>
+            <li class="wf-task" data-stage="During the visit"><span class="wf-check" aria-hidden="true"><i class="fa fa-check"></i></span><span class="wf-task-text"><strong>Visit note drafted for review</strong><small>Clinician reviews and signs. Nothing auto-filed.</small></span></li>
+            <li class="wf-task" data-stage="After the visit"><span class="wf-check" aria-hidden="true"><i class="fa fa-check"></i></span><span class="wf-task-text"><strong>Lab result routed to the right inbox</strong><small>Flagged with chart context, not buried.</small></span></li>
+            <li class="wf-task" data-stage="Revenue cycle"><span class="wf-check" aria-hidden="true"><i class="fa fa-check"></i></span><span class="wf-task-text"><strong>Claim scrubbed clean, submitted same day</strong><small>Errors caught before the payer sees them.</small></span></li>
+            <li class="wf-task" data-stage="Revenue cycle"><span class="wf-check" aria-hidden="true"><i class="fa fa-check"></i></span><span class="wf-task-text"><strong>Denial categorized, appeal packet drafted</strong><small>Staff review before anything is sent.</small></span></li>
+            <li class="wf-task" data-stage="Revenue cycle"><span class="wf-check" aria-hidden="true"><i class="fa fa-check"></i></span><span class="wf-task-text"><strong>Payment posted and reconciled</strong><small>Matched against the contracted rate.</small></span></li>
+            <li class="wf-task" data-stage="After the visit"><span class="wf-check" aria-hidden="true"><i class="fa fa-check"></i></span><span class="wf-task-text"><strong>Recall reminder sent, patient rebooked</strong><small>Care gaps closed without phone tag.</small></span></li>
+            <li class="wf-task" data-stage="Operations"><span class="wf-check" aria-hidden="true"><i class="fa fa-check"></i></span><span class="wf-task-text"><strong>Vendor quote analyzed, $4,200/yr saved</strong><small>Try the same analysis below, live.</small></span></li>
+        </ul>
+        <div class="hero-panel-foot">
+          <div class="wf-progress" aria-hidden="true"><span class="wf-bar is-on"></span><span class="wf-bar"></span><span class="wf-bar"></span><span class="wf-bar"></span><span class="wf-bar"></span><span class="wf-bar"></span><span class="wf-bar"></span><span class="wf-bar"></span><span class="wf-bar"></span><span class="wf-bar"></span><span class="wf-bar"></span><span class="wf-bar"></span></div>
+          <button type="button" class="wf-toggle" id="wfToggle" aria-pressed="false">Pause</button>
+        </div>
+        <p class="hero-panel-note">AI tools we select, deploy, and support. Your team reviews clinical and financial calls.</p>
+      </div>
     </div>
   </section>
 
@@ -440,32 +464,62 @@
   </section>
 
   <!-- ======================================================
+       WORKFLOW DIAGRAM
+  ====================================================== -->
+  <section id="workflow" class="workflow-section">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-tag">The Workflow</span>
+        <h2>Front desk to follow-up.</h2>
+        <p>One connected workflow, before, during, and after the visit. AI handles the repetitive steps. Your people approve the calls that matter.</p>
+      </div>
+      <div class="wf-diagram" id="wfDiagram" role="img" aria-label="Practice workflow diagram: front desk, scheduling, visit, and follow-up connected in sequence">
+        <svg viewBox="0 0 1080 300" fill="none" aria-hidden="true" focusable="false">
+          <path class="wf-line" d="M140 210 L360 110 L580 210 L800 110 L980 180"/>
+          <path class="wf-line wf-line-soft" d="M140 240 L360 140 L580 240 L800 140 L980 210"/>
+          <g class="wf-node" style="--d:0s"><polygon points="140,150 210,190 140,230 70,190"/><circle cx="140" cy="190" r="7"/></g>
+          <g class="wf-node" style="--d:.35s"><polygon points="360,50 430,90 360,130 290,90"/><circle cx="360" cy="90" r="7"/></g>
+          <g class="wf-node" style="--d:.7s"><polygon points="580,150 650,190 580,230 510,190"/><circle cx="580" cy="190" r="7"/></g>
+          <g class="wf-node" style="--d:1.05s"><polygon points="800,50 870,90 800,130 730,90"/><circle cx="800" cy="90" r="7"/></g>
+        </svg>
+        <ol class="wf-steps">
+          <li style="--d:0s"><span class="mono-label">Before</span><h3>Front desk</h3><p>Calls answered, referrals received, eligibility verified, intake completed.</p></li>
+          <li style="--d:.35s"><span class="mono-label">Before</span><h3>Scheduling</h3><p>Appointments booked, reminders sent, gaps flagged, prior auth assembled.</p></li>
+          <li style="--d:.7s"><span class="mono-label">During</span><h3>The visit</h3><p>Notes drafted for review, records summarized, results routed with context.</p></li>
+          <li style="--d:1.05s"><span class="mono-label">After</span><h3>Follow-up</h3><p>Claims scrubbed, denials drafted for review, recalls sent, payments reconciled.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================
        PROOF
   ====================================================== -->
-  <section id="proof" class="tools proof-section">
+  <section id="proof" class="tools proof-section proof-light">
     <div class="container">
       <div class="section-header fade-up">
         <span class="section-tag">Proof</span>
         <h2>Checkable, not borrowed.</h2>
         <p>No client logos, no borrowed credibility. Here is what is true and verifiable today.</p>
       </div>
+      <div class="stats-band fade-up" aria-label="Key numbers">
+        <div class="stat"><strong>50+</strong><span>practices supported</span></div>
+        <div class="stat"><strong>3</strong><span>live AI tools on this site, running today</span></div>
+        <div class="stat"><strong>10</strong><span>services, AI-first</span></div>
+        <div class="stat"><strong>24/7</strong><span>tools working while the office is closed</span></div>
+      </div>
+      <div class="hipaa-block fade-up">
+        <div class="hipaa-icon"><i class="fa fa-lock" aria-hidden="true"></i></div>
+        <div>
+          <h3>HIPAA and security, up front</h3>
+          <p>No patient information in prompts or tools. Signed BAA before patient data touches any vendor. Notes are drafted for review, results are routed and flagged, and your team approves clinical and financial decisions. <a href="privacy.html">Read exactly what our tools collect</a>.</p>
+        </div>
+      </div>
       <div class="tools-grid proof-grid">
-        <div class="tool-card fade-up">
-          <h3>50+ practices supported</h3>
-          <p>Medical practices across the United States, supported through real technology decisions and deployments.</p>
-        </div>
-        <div class="tool-card fade-up">
-          <h3>4 live tools on this site</h3>
-          <p>Built and running here, including an AI Quote Analyzer you can use right now. The tools are the case study.</p>
-        </div>
-        <div class="tool-card fade-up">
-          <h3>Healthcare since 2020</h3>
-          <p>Product and engineering experience inside healthcare technology, working directly with medical practices.</p>
-        </div>
-        <div class="tool-card fade-up">
-          <h3>Privacy, in plain English</h3>
-          <p>Exactly what each tool collects, and what it does not. <a class="proof-link" href="privacy.html">Read the privacy page</a>.</p>
-        </div>
+        <div class="tool-card fade-up"><h3>50+ practices supported</h3><p>Medical practices across the United States, supported through real technology decisions and deployments.</p></div>
+        <div class="tool-card fade-up"><h3>Live tools, not slideware</h3><p>An AI Quote Analyzer, health check, and cost calculator built and running on this site. The tools are the case study.</p></div>
+        <div class="tool-card fade-up"><h3>Healthcare since 2020</h3><p>Product and engineering experience inside healthcare technology, working directly with medical practices.</p></div>
+        <div class="tool-card fade-up"><h3>Privacy, in plain English</h3><p>Exactly what each tool collects, and what it does not. <a class="proof-link" href="privacy.html">Read the privacy page</a>.</p></div>
       </div>
     </div>
   </section>
@@ -775,7 +829,7 @@
   </footer>
 
 
-  <script src="js/main.js?v=202612202"></script>
+  <script src="js/main.js?v=202612203"></script>
 
 </body>
 </html>
