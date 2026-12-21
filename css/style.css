@@ -1772,7 +1772,8 @@ footer {
 .wf-tasks{position:relative;min-height:118px}
 .wf-task{position:absolute;inset:0;display:flex;gap:16px;align-items:flex-start;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease;pointer-events:none}
 .wf-task.is-active{opacity:1;visibility:visible;transform:none;position:relative}
-.wf-check{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;margin-top:2px}
+.wf-check{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.2 6.4 4.9 9 9.8 3.2' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/17px 17px no-repeat;margin-top:2px}
+.wf-check i{display:none}
 .wf-task-text strong{display:block;font-size:21px;line-height:1.35;letter-spacing:-.3px}
 .wf-task-text small{display:block;margin-top:8px;font-size:14.5px;line-height:1.6;color:var(--gray-light)}
 .hero-panel-foot{display:flex;align-items:center;gap:18px;margin-top:22px}
@@ -1802,33 +1803,55 @@ footer {
 .wf-app-head{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--off-white)}
 .wf-app-meta{margin-left:auto;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--gray)}
 .wf-live-dot{width:8px;height:8px;border-radius:50%;background:var(--blue);flex:0 0 auto}
-.wf-row{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--gray-light)}
-.wf-tick{flex:0 0 auto;width:16px;height:16px;border-radius:50%;background:var(--blue);position:relative}
-.wf-tick::after{content:"";position:absolute;left:5px;top:2px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.wf-row{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;line-height:1.35;color:var(--gray-light);padding:2px 6px;margin:0 -6px;border-radius:4px}
+.wf-tick{flex:0 0 16px;width:16px;height:16px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.2 6.4 4.9 9 9.8 3.2' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px 10px no-repeat;margin-top:1px}
 .wf-cal{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
 .wf-cal i{height:18px;border:1px solid rgba(255,255,255,.14);border-radius:3px;display:block}
 .wf-cal .wf-on{background:var(--blue);border-color:var(--blue)}
 .wf-cal .wf-slot{background:var(--blue);border-color:var(--blue)}
 .wf-note i{display:block;height:8px;border-radius:3px;background:rgba(255,255,255,.16);width:var(--w);margin-bottom:9px}
-.wf-note .wf-note-hl{background:rgba(27,79,255,.65)}
+.wf-note .wf-note-hl{background:rgba(27,79,255,.65);position:relative}
+.wf-caret{position:absolute;right:-7px;top:-1px;width:2px;height:10px;background:var(--blue);opacity:0}
 .wf-pill{align-self:flex-start;font-size:11.5px;font-weight:700;letter-spacing:.4px;color:#fff;background:var(--blue);border-radius:999px;padding:5px 12px}
 .wf-claim-track{height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:6px}
-.wf-claim-fill{display:block;height:100%;width:100%;background:var(--blue);border-radius:3px;transform-origin:left}
+.wf-claim-fill{display:block;height:100%;width:100%;background:var(--blue);border-radius:3px;position:relative;overflow:hidden}
+.wf-claim-fill::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.45) 50%,transparent 80%);transform:translateX(-110%)}
 .wf-claim-steps{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;letter-spacing:.4px;color:var(--off-white)}
-.workflow-section.is-live .wf-seq{animation:wfSeq 7s ease infinite;animation-delay:var(--d,0s)}
+/* Continuous activity: nothing resets to blank. Completed items stay;
+   each panel keeps working on its own cycle length so they never sync. */
+.wf-times{position:relative;display:inline-block;min-width:52px;text-align:right}
+.wf-times span{position:absolute;right:0;top:0;opacity:0;white-space:nowrap}
+.wf-times span:first-child{position:static;opacity:1}
 .workflow-section.is-live .wf-live-dot{animation:livePulse 2s ease-in-out infinite}
-.workflow-section.is-live .wf-slot{animation:wfSlot 7s ease infinite}
-.workflow-section.is-live .wf-note i{animation:wfNote 7s ease infinite}
-.workflow-section.is-live .wf-note i:nth-child(2){animation-delay:.5s}
-.workflow-section.is-live .wf-note i:nth-child(3){animation-delay:1s}
-.workflow-section.is-live .wf-note i:nth-child(4){animation-delay:1.5s}
-.workflow-section.is-live .wf-claim-fill{animation:wfClaim 7s ease infinite}
-.workflow-section:hover .wf-seq,.workflow-section:focus-within .wf-seq,.workflow-section:hover .wf-slot,.workflow-section:focus-within .wf-slot,.workflow-section:hover .wf-note i,.workflow-section:focus-within .wf-note i,.workflow-section:hover .wf-claim-fill,.workflow-section:focus-within .wf-claim-fill,.workflow-section:hover .wf-live-dot,.workflow-section:focus-within .wf-live-dot{animation-play-state:paused}
-@keyframes wfSeq{0%,6%{opacity:0;transform:translateY(6px)}14%,88%{opacity:1;transform:none}96%,100%{opacity:0;transform:translateY(6px)}}
-@keyframes wfSlot{0%,18%{background:transparent;border-color:rgba(255,255,255,.14)}30%,88%{background:var(--blue);border-color:var(--blue)}96%,100%{background:transparent}}
-@keyframes wfNote{0%,8%{transform:scaleX(0);transform-origin:left}34%,88%{transform:scaleX(1)}96%,100%{transform:scaleX(0)}}
-@keyframes wfClaim{0%,8%{transform:scaleX(0)}70%,88%{transform:scaleX(1)}96%,100%{transform:scaleX(0)}}
-@media(prefers-reduced-motion:reduce){.workflow-section .wf-seq,.workflow-section .wf-slot,.workflow-section .wf-note i,.workflow-section .wf-claim-fill,.workflow-section .wf-live-dot{animation:none!important}}
+/* Front desk (7.2s): highlight sweeps the completed checks, call time keeps advancing */
+.workflow-section.is-live .wf-panel-front .wf-row{animation:wfRowActive 7.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+.workflow-section.is-live .wf-times span{animation:wfTime 21.6s ease-in-out infinite}
+.workflow-section.is-live .wf-times span:nth-child(2){animation-delay:7.2s}
+.workflow-section.is-live .wf-times span:nth-child(3){animation-delay:14.4s}
+/* Scheduling (9s): slots keep filling as new appointments land, rows stay done */
+.workflow-section.is-live .wf-slot{animation:wfSlot 9s ease-in-out infinite;animation-delay:var(--d,0s)}
+.workflow-section.is-live .wf-panel-sched .wf-row{animation:wfRowActive 9s ease-in-out infinite;animation-delay:calc(var(--d,0s) + 2.4s)}
+/* Visit note (6s): lines keep being drafted/edited, caret blinks, pill stays */
+.workflow-section.is-live .wf-note i{animation:wfNoteEdit 6s ease-in-out infinite;transform-origin:left}
+.workflow-section.is-live .wf-note i:nth-child(2){animation-delay:1.1s}
+.workflow-section.is-live .wf-note i:nth-child(3){animation-delay:2.2s}
+.workflow-section.is-live .wf-note i:nth-child(4){animation-delay:3.3s}
+.workflow-section.is-live .wf-caret{animation:wfCaret 1.1s steps(1) infinite}
+.workflow-section.is-live .wf-pill{animation:wfPill 6s ease-in-out infinite}
+/* Claim (8.4s): bar stays full with a processing shine, steps alternate emphasis */
+.workflow-section.is-live .wf-claim-fill::after{animation:wfShine 8.4s ease-in-out infinite}
+.workflow-section.is-live .wf-panel-claim .wf-row{animation:wfRowActive 8.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.workflow-section.is-live .wf-claim-steps span{animation:wfStepActive 8.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.workflow-section:hover .wf-panel *, .workflow-section:focus-within .wf-panel *{animation-play-state:paused!important}
+@keyframes wfRowActive{0%,100%{background:transparent}6%,20%{background:rgba(27,79,255,.14)}30%{background:transparent}}
+@keyframes wfTime{0%,30%{opacity:1}33.3%,96%{opacity:0}100%{opacity:1}}
+@keyframes wfSlot{0%,12%{background:transparent;border-color:rgba(255,255,255,.14)}24%,78%{background:var(--blue);border-color:var(--blue)}92%,100%{background:transparent;border-color:rgba(255,255,255,.14)}}
+@keyframes wfNoteEdit{0%,100%{transform:scaleX(1)}45%{transform:scaleX(.86)}70%{transform:scaleX(.97)}}
+@keyframes wfCaret{0%,55%{opacity:1}56%,100%{opacity:0}}
+@keyframes wfPill{0%,100%{box-shadow:0 0 0 0 rgba(27,79,255,0)}50%{box-shadow:0 0 0 5px rgba(27,79,255,.18)}}
+@keyframes wfShine{0%,55%{transform:translateX(-110%)}85%,100%{transform:translateX(110%)}}
+@keyframes wfStepActive{0%,100%{opacity:.55}10%,42%{opacity:1}55%{opacity:.55}}
+@media(prefers-reduced-motion:reduce){.workflow-section .wf-panel *{animation:none!important}}
 /* light editorial proof */
 .proof-light{background:#F4F1EA;color:#141414}
 .proof-light .section-header h2{color:#111}
