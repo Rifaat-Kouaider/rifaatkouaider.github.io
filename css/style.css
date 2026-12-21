@@ -648,6 +648,10 @@ footer {
   transition: color var(--ease);
 }
 .footer-links a:hover { color: var(--white); }
+.footer-links a.footer-text { font-size: 13px; letter-spacing: 0.5px; }
+.form-privacy { font-size: 13px; color: var(--gray); margin-top: 14px; }
+.form-privacy a { color: var(--gray-light); text-decoration: underline; text-underline-offset: 3px; }
+.form-privacy a:hover { color: var(--white); }
 
 
 /* =============================================
@@ -1728,3 +1732,8 @@ footer {
   outline: 2px solid var(--blue) !important;
   outline-offset: 2px;
 }
+
+/* Privacy page */
+.privacy-sheet { padding: 8px 0 110px; }
+.privacy-sheet .post-body h2:first-child { margin-top: 0; }
+.tool-hero .privacy-updated { margin-top: 18px; font-size: 14px; color: var(--gray); letter-spacing: 1px; }
