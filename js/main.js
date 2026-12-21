@@ -152,7 +152,11 @@
   if (waveCanvas) {
     const wctx = waveCanvas.getContext('2d');
     const heroSection = waveCanvas.closest('.hero');
-    const handoffPath = document.getElementById('heroHandoffPath');
+    const handoffCanvas = document.getElementById('heroHandoff');
+    const hctx = handoffCanvas ? handoffCanvas.getContext('2d') : null;
+    let hp = 0, hFade = 1, railPos = null, bp = 0, bp2 = 0;
+    const stackGrid = document.querySelector('.stack-grid');
+    const stackRoute = document.querySelector('.stack-route');
     const reducedWave = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let WW = 0, WH = 0, wt = 0, waveVisible = true;
     const node = { x: 0, y: 0 };
@@ -174,7 +178,7 @@
           const waveY = baseY + Math.sin(x * 0.006 + phase) * amp + Math.sin(x * 0.013 - phase * 1.4) * amp * 0.35;
           const dx = (x - node.x) / (WW * 0.30);
           const pull = Math.exp(-dx * dx);
-          const y = waveY + (node.y - waveY) * pull * 0.92;
+          const y = waveY + (node.y - waveY) * pull * (0.92 + 0.07 * hp);
           const near = Math.exp(-Math.pow((x - node.x) / (WW * 0.16), 2));
           const a = 0.22 + 0.5 * near + 0.16 * pull;
           wctx.beginPath(); wctx.arc(x, y, 1 + 1.7 * near, 0, 7);
@@ -182,34 +186,150 @@
           wctx.fill();
         }
       }
-      const g = wctx.createRadialGradient(node.x, node.y, 0, node.x, node.y, 70);
+      const glowR = 70 + 46 * hp;
+      const g = wctx.createRadialGradient(node.x, node.y, 0, node.x, node.y, glowR);
       g.addColorStop(0, 'rgba(27,79,255,.55)'); g.addColorStop(1, 'rgba(27,79,255,0)');
-      wctx.fillStyle = g; wctx.beginPath(); wctx.arc(node.x, node.y, 70, 0, 7); wctx.fill();
+      wctx.fillStyle = g; wctx.beginPath(); wctx.arc(node.x, node.y, glowR, 0, 7); wctx.fill();
       wctx.strokeStyle = 'rgba(27,79,255,.9)'; wctx.lineWidth = 1.4;
       wctx.beginPath(); wctx.arc(node.x, node.y, 7 + Math.sin(wt * 2.2) * 1.2, 0, 7); wctx.stroke();
       wctx.fillStyle = '#7aa5ff'; wctx.beginPath(); wctx.arc(node.x, node.y, 3.4, 0, 7); wctx.fill();
     };
+
+    // Handoff stream: dots emerge from the node and extend along a curve to
+    // the rail marker, revealed progressively with scroll. No line appears
+    // mid-air: the frontier grows out of the wave, then a faint line settles
+    // underneath the dots that have already passed.
+    const drawStream = () => {
+      if (!hctx) return;
+      const d = Math.min(window.devicePixelRatio || 1, 1.5);
+      if (handoffCanvas.width !== Math.round(window.innerWidth * d)) {
+        handoffCanvas.width = window.innerWidth * d;
+        handoffCanvas.height = window.innerHeight * d;
+      }
+      hctx.setTransform(d, 0, 0, d, 0, 0);
+      hctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      if (reducedWave) return;
+      if (hp > 0.001 && railPos) {
+      const hr = heroSection.getBoundingClientRect();
+      const p0 = { x: node.x, y: hr.top + node.y };
+      const p3 = railPos;
+      const p1 = { x: p0.x + 190, y: p0.y + 14 };          // leaves node along wave flow
+      const p2 = { x: p3.x, y: p3.y + 190 };               // arrives vertically into marker
+      const pt = (t) => {
+        const u = 1 - t;
+        return {
+          x: u*u*u*p0.x + 3*u*u*t*p1.x + 3*u*t*t*p2.x + t*t*t*p3.x,
+          y: u*u*u*p0.y + 3*u*u*t*p1.y + 3*u*t*t*p2.y + t*t*t*p3.y
+        };
+      };
+      const tMax = hp; // frontier position along curve
+      // settled line under revealed dots, alpha grows toward frontier
+      const segs = 48;
+      for (let i = 0; i < segs; i++) {
+        const ta = (i / segs) * tMax, tb = ((i + 1) / segs) * tMax;
+        const a = pt(ta), b = pt(tb);
+        hctx.beginPath(); hctx.moveTo(a.x, a.y); hctx.lineTo(b.x, b.y);
+        hctx.strokeStyle = 'rgba(27,79,255,' + (0.42 * hFade * Math.pow(tb, 0.6)) + ')';
+        hctx.lineWidth = 1; hctx.stroke();
+      }
+      // dots: dense near node, tapering, gentle flow pulse toward marker
+      for (let t = 0.004; t <= tMax; t += 0.011) {
+        const q = pt(t);
+        const flow = 0.75 + 0.25 * Math.sin(wt * 3.2 - t * 22);
+        const alpha = (0.25 + 0.65 * Math.pow(t, 0.5)) * flow * hFade;
+        const r = 2.5 - 1.3 * t;
+        hctx.beginPath(); hctx.arc(q.x, q.y, r, 0, 7);
+        hctx.fillStyle = 'rgba(122,165,255,' + alpha + ')'; hctx.fill();
+      }
+      // glowing frontier dot = the expanding tip
+      const tip = pt(tMax);
+      const tg = hctx.createRadialGradient(tip.x, tip.y, 0, tip.x, tip.y, 26);
+      tg.addColorStop(0, 'rgba(27,79,255,' + (0.5 * hFade) + ')');
+      tg.addColorStop(1, 'rgba(27,79,255,0)');
+      hctx.fillStyle = tg; hctx.beginPath(); hctx.arc(tip.x, tip.y, 26, 0, 7); hctx.fill();
+      hctx.fillStyle = 'rgba(190,212,255,' + (0.95 * hFade) + ')';
+      hctx.beginPath(); hctx.arc(tip.x, tip.y, 2.6, 0, 7); hctx.fill();
+      }
+      drawBranches();
+    };
+    // Stack branches: rail expands left into the grid route as the section
+    // arrives, and the route returns to the rail at its end. Same dot-stream
+    // language as the hero: frontier grows organically, line settles under it.
+    const drawBranch = (p0, p3, prog, fade) => {
+      if (prog <= 0.001 || fade <= 0.01) return;
+      const dir = Math.sign(p3.x - p0.x) || 1;
+      const p1 = { x: p0.x + dir * 150, y: p0.y };
+      const p2 = { x: p3.x - dir * 170, y: p3.y };
+      const pt = (t) => { const u = 1 - t; return {
+        x: u*u*u*p0.x + 3*u*u*t*p1.x + 3*u*t*t*p2.x + t*t*t*p3.x,
+        y: u*u*u*p0.y + 3*u*u*t*p1.y + 3*u*t*t*p2.y + t*t*t*p3.y }; };
+      const segs = 40;
+      for (let i = 0; i < segs; i++) {
+        const ta = (i / segs) * prog, tb = ((i + 1) / segs) * prog;
+        const a = pt(ta), b = pt(tb);
+        hctx.beginPath(); hctx.moveTo(a.x, a.y); hctx.lineTo(b.x, b.y);
+        hctx.strokeStyle = 'rgba(27,79,255,' + (0.4 * fade * Math.pow(tb, 0.6)) + ')';
+        hctx.lineWidth = 1; hctx.stroke();
+      }
+      for (let t = 0.004; t <= prog; t += 0.013) {
+        const q = pt(t);
+        const flow = 0.75 + 0.25 * Math.sin(wt * 3.2 - t * 22);
+        hctx.beginPath(); hctx.arc(q.x, q.y, 2.4 - 1.2 * t, 0, 7);
+        hctx.fillStyle = 'rgba(122,165,255,' + ((0.25 + 0.65 * Math.pow(t, 0.5)) * flow * fade) + ')';
+        hctx.fill();
+      }
+      const tip = pt(prog);
+      const tg = hctx.createRadialGradient(tip.x, tip.y, 0, tip.x, tip.y, 24);
+      tg.addColorStop(0, 'rgba(27,79,255,' + (0.5 * fade) + ')');
+      tg.addColorStop(1, 'rgba(27,79,255,0)');
+      hctx.fillStyle = tg; hctx.beginPath(); hctx.arc(tip.x, tip.y, 24, 0, 7); hctx.fill();
+      hctx.fillStyle = 'rgba(190,212,255,' + (0.95 * fade) + ')';
+      hctx.beginPath(); hctx.arc(tip.x, tip.y, 2.5, 0, 7); hctx.fill();
+      // junction node where branch leaves the rail / grid
+      hctx.fillStyle = 'rgba(122,165,255,' + (0.9 * fade) + ')';
+      hctx.beginPath(); hctx.arc(p0.x, p0.y, 3, 0, 7); hctx.fill();
+    };
+    const drawBranches = () => {
+      if (!hctx || !stackGrid || window.innerWidth <= 720) return;
+      const gr = stackGrid.getBoundingClientRect();
+      if (gr.bottom < -80 || gr.top > window.innerHeight + 80) return;
+      const rail = document.getElementById('scrollProgress');
+      const rx = rail ? rail.getBoundingClientRect().left + 3.5 : window.innerWidth - 16;
+      const route = stackRoute ? stackRoute.getBoundingClientRect() : gr;
+      const entry = { x: route.left + route.width * (150 / 900), y: route.top + route.height * (60 / 360) };
+      const exitP = { x: route.left + route.width * (750 / 900), y: route.top + route.height * (300 / 360) };
+      const fadeFor = (y) => Math.min(1, Math.max(0, (y + 60) / 140)) *
+                             Math.min(1, Math.max(0, (window.innerHeight - y + 60) / 140));
+      drawBranch({ x: rx, y: entry.y }, entry, bp, fadeFor(entry.y));
+      drawBranch(exitP, { x: rx, y: exitP.y }, bp2, fadeFor(exitP.y));
+    };
     const waveLoop = () => {
-      if (waveVisible && !document.hidden) { wt += 0.016; drawWave(); }
+      if (!document.hidden && (waveVisible || hp > 0.001 || bp > 0.001 || bp2 > 0.001)) { wt += 0.016; if (waveVisible) drawWave(); drawStream(); }
       requestAnimationFrame(waveLoop);
     };
     sizeWave(); drawWave();
     if (!reducedWave) requestAnimationFrame(waveLoop);
     new IntersectionObserver(e => { waveVisible = e[0].isIntersecting; }).observe(waveCanvas);
     const updateHandoff = () => {
-      if (!handoffPath || reducedWave) return;
+      if (reducedWave) return;
       const hr = heroSection.getBoundingClientRect();
-      const rawHp = Math.min(1, Math.max(0, (-hr.top / (hr.height * 0.55) - 0.12) / 0.88));
-      const hp = rawHp * rawHp * (3 - 2 * rawHp); // smoothstep easing
+      const exit = -hr.top / (hr.height * 0.55);
+      const rawHp = Math.min(1, Math.max(0, (exit - 0.08) / 0.87));
+      hp = rawHp * rawHp * (3 - 2 * rawHp); // smoothstep: frontier eases out of node
+      hFade = 1 - Math.min(1, Math.max(0, (exit - 1.02) / 0.33)); // rail takes over
       const rail = document.getElementById('scrollProgress');
       const marker = rail ? rail.querySelector('.sp-marker') : null;
-      let rx = window.innerWidth - 16, ry = window.innerHeight / 2;
-      if (marker) { const mr = marker.getBoundingClientRect(); rx = mr.left + 3.5; ry = mr.top + 3.5; }
-      const nx = node.x, ny = hr.top + node.y;
-      const ex = nx + (rx - nx) * hp, ey = ny + (ry - ny) * hp;
-      handoffPath.setAttribute('d', 'M ' + nx + ' ' + ny + ' C ' + (nx + 120) + ' ' + ny + ', ' + (rx - 140) + ' ' + ey + ', ' + ex + ' ' + ey);
-      handoffPath.setAttribute('opacity', hp > 0 && hp < 1 ? Math.sin(hp * Math.PI) * 0.7 : 0);
-      waveCanvas.style.opacity = 1 - hp * 0.75;
+      if (marker) { const mr = marker.getBoundingClientRect(); railPos = { x: mr.left + 3.5, y: mr.top + 3.5 }; }
+      waveCanvas.style.opacity = 1 - hp * 0.55;
+      if (stackGrid) {
+        const gr = stackGrid.getBoundingClientRect(), vh = window.innerHeight;
+        const raw = Math.min(1, Math.max(0, (vh * 0.88 - gr.top) / (vh * 0.42)));
+        bp = raw * raw * (3 - 2 * raw);
+        const raw2 = Math.min(1, Math.max(0, (vh * 0.72 - gr.top) / (vh * 0.42)));
+        bp2 = raw2 * raw2 * (3 - 2 * raw2);
+        if (stackRoute) stackRoute.style.opacity = 0.3 + 0.7 * bp;
+      }
+      drawStream();
     };
     window.addEventListener('scroll', updateHandoff, { passive: true });
     window.addEventListener('resize', () => { sizeWave(); drawWave(); updateHandoff(); }, { passive: true });
