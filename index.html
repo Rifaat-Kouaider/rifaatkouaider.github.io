@@ -89,6 +89,11 @@ header{position:fixed;inset:0 0 auto 0;z-index:100;backdrop-filter:blur(14px);-w
 .btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
 .btn.ghost:hover{border-color:var(--blue);box-shadow:none}
 .btn.small{padding:9px 16px;font-size:14px}
+.nav-toggle{display:none;width:44px;height:44px;flex:none;background:transparent;border:1px solid var(--line);border-radius:11px;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
+.nav-toggle span{display:block;width:20px;height:2px;background:var(--text);border-radius:2px;transition:transform .25s ease,opacity .2s ease}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 /* scroll rail */
 .rail{position:fixed;right:calc(14px + var(--safe-r));top:96px;bottom:40px;width:1px;z-index:90;pointer-events:none}
 .rail .track{position:absolute;inset:0;background-image:linear-gradient(to bottom,var(--faint) 18%,transparent 0);background-size:1px 7px;opacity:.55}
@@ -220,7 +225,13 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--faint);f
   .stats .wrap{grid-template-columns:1fr 1fr}
   .stat{padding-left:22px}.stat:nth-child(odd){border-left:none;padding-left:0}
   .fc1{display:none}.fc3{right:4%}
-  .nav nav{display:none}
+  .nav{gap:14px}
+  .nav-toggle{display:flex}
+  .nav nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;margin:0;padding:8px max(24px,var(--safe-r)) 14px max(24px,var(--safe-l));background:#05070d;border-bottom:1px solid var(--line);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .22s ease,transform .22s ease,visibility .22s}
+  .nav nav.open{visibility:visible;opacity:1;transform:none}
+  .nav nav a{display:flex;align-items:center;min-height:50px;font-size:16px;color:var(--text);border-top:1px solid var(--line);padding:0 2px}
+  .nav nav a:first-child{border-top:none}
+  .nav nav a::after{display:none}
 }
 @media(max-width:600px){
   section{padding:68px 0}.hero{padding:128px 0 76px}
@@ -245,11 +256,12 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--faint);f
 <header>
   <div class="wrap nav">
     <a class="logo" href="#top" aria-label="Rifaat Kouaider, home">Rifaat Kouaider<span class="dot">.</span></a>
-    <nav aria-label="Sections">
+    <nav aria-label="Sections" id="sectionNav">
       <a href="#about">About</a><a href="#work">Case studies</a><a href="#ai">Applied AI</a>
       <a href="#capabilities">Capabilities</a><a href="#contact">Contact</a>
     </nav>
     <a class="btn small" href="https://www.linkedin.com/in/rifaatk" target="_blank" rel="noopener" style="margin-left:auto">LinkedIn</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="sectionNav" aria-label="Open menu"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
   </div>
 </header>
 
@@ -501,6 +513,28 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--faint);f
 (function(){
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* mobile nav: hamburger panel (panel is absolute inside the fixed
+     header; fixed would be trapped by the header backdrop-filter) */
+  var navToggle = document.getElementById("navToggle");
+  var sectionNav = document.getElementById("sectionNav");
+  if (navToggle && sectionNav) {
+    var setMenu = function(open){
+      sectionNav.classList.toggle("open", open);
+      navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    };
+    var menuOpen = function(){ return navToggle.getAttribute("aria-expanded") === "true"; };
+    navToggle.addEventListener("click", function(){ setMenu(!menuOpen()); });
+    sectionNav.addEventListener("click", function(e){ if (e.target.closest("a")) setMenu(false); });
+    document.addEventListener("click", function(e){
+      if (menuOpen() && !e.target.closest("header")) setMenu(false);
+    });
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape" && menuOpen()) { setMenu(false); navToggle.focus(); }
+    });
+    addEventListener("resize", function(){ if (innerWidth > 960 && menuOpen()) setMenu(false); });
+  }
 
   /* ticker duplicate for seamless loop */
   var track = document.getElementById("ticker");
