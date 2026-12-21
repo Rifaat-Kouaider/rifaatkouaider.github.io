@@ -1989,6 +1989,10 @@ footer{padding-bottom:calc(32px + var(--safe-b))}
 .proof-light .section-header{text-align:left}
 .fade-up{transform:translateY(26px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);transition-delay:var(--reveal-delay,0ms)}
 .tool-card,.service-card,.wf-panel-wrap{transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .35s ease,box-shadow .35s ease,opacity .7s ease}
+/* Hover lift must not clip: services-grid inherited overflow:hidden from hairline-grid era */
+.services-grid{overflow:visible}
+.tool-card,.service-card{position:relative}
+@media(hover:hover){.tool-card:hover,.service-card:hover{z-index:2}}
 @media(hover:hover){
  .tool-card:hover,.service-card:hover{transform:translateY(-6px);border-color:rgba(27,79,255,.65)!important;box-shadow:0 22px 48px rgba(0,0,0,.38),0 0 0 1px rgba(27,79,255,.18)}
  .tool-card:hover .tool-icon,.service-card:hover .service-icon{transform:translateY(-3px) rotate(-3deg)}
