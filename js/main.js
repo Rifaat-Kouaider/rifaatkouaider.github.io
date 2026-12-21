@@ -68,14 +68,29 @@
   });
 
   // ── Formspree AJAX submission ──
+  // ── GA4 conversion events (booking / tool clicks) ──
+  document.querySelectorAll('[data-ga-event]').forEach(el => {
+    el.addEventListener('click', () => {
+      if (typeof gtag === 'function') {
+        gtag('event', el.dataset.gaEvent, {
+          event_category: 'conversion',
+          location: el.dataset.gaLocation || '',
+          tool: el.dataset.gaTool || ''
+        });
+      }
+    });
+  });
+
   const form    = document.getElementById('contact-form');
   const success = document.getElementById('form-success');
+  const formError = document.getElementById('form-error');
   if (form) {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = form.querySelector('button[type="submit"]');
       btn.textContent = 'Sending…';
       btn.disabled = true;
+      if (formError) formError.hidden = true;
       try {
         const res = await fetch(form.action, {
           method:  'POST',
@@ -85,13 +100,16 @@
         if (res.ok) {
           form.style.display    = 'none';
           success.style.display = 'block';
+          if (typeof gtag === 'function') gtag('event', 'contact_submit', { event_category: 'conversion' });
         } else {
           btn.textContent = 'Try Again';
           btn.disabled    = false;
+          if (formError) formError.hidden = false;
         }
       } catch {
         btn.textContent = 'Try Again';
         btn.disabled    = false;
+        if (formError) formError.hidden = false;
       }
     });
   }

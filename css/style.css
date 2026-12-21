@@ -1737,3 +1737,20 @@ footer {
 .privacy-sheet { padding: 8px 0 110px; }
 .privacy-sheet .post-body h2:first-child { margin-top: 0; }
 .tool-hero .privacy-updated { margin-top: 18px; font-size: 14px; color: var(--gray); letter-spacing: 1px; }
+
+/* ── AI-first homepage (2026-12-20) ── */
+.hero-trust { margin-top: 36px; font-size: 14px; font-weight: 600; letter-spacing: 0.5px; color: var(--gray-light); }
+.hero-trust span { color: var(--blue); margin: 0 8px; }
+.hero-content > :nth-child(5) { animation-delay: 0.75s; }
+.ai-section, .proof-section, .trust-section { padding: 96px 0; }
+.ai-grid { grid-template-columns: repeat(3, 1fr); }
+.tool-card-lead { border-color: rgba(27,79,255,0.45); }
+.proof-grid .tool-card h3 { color: var(--white); }
+.proof-link { color: var(--blue); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.proof-link:hover { color: var(--white); }
+.form-error { font-size: 14px; line-height: 1.6; color: var(--white); background: rgba(27,79,255,0.12); border: 1px solid rgba(27,79,255,0.4); border-radius: var(--radius); padding: 12px 16px; }
+@media (max-width: 960px) { .ai-grid { grid-template-columns: 1fr; } }
+@media (max-width: 768px) {
+  .ai-section, .proof-section, .trust-section { padding: 72px 0; }
+  .hero-trust { line-height: 1.9; }
+}
