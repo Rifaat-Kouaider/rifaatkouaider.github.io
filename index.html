@@ -258,6 +258,11 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--faint);f
   .caps{gap:10px}
   .cap{font-size:14px;padding:9px 16px}
 }
+/* foldable portrait only: portrait card a little bigger, hero stays balanced */
+@media(min-width:641px) and (max-width:900px) and (orientation:portrait){
+  .hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px}
+  .tag{letter-spacing:.15em}
+}
 @media(min-width:901px) and (max-width:1100px){
   .ai-grid{grid-template-columns:repeat(3,1fr)}
 }
