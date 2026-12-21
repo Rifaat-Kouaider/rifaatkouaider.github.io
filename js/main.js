@@ -52,11 +52,28 @@
     });
   }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
 
+  // Stagger siblings within each grid/section, capped so nothing feels slow
+  document.querySelectorAll('.tools-grid,.services-grid,.proof-grid,.wf-panel-grid,.stats-band').forEach(group => {
+    group.querySelectorAll('.fade-up,.service-card,.stat').forEach((el, i) => {
+      el.style.setProperty('--reveal-delay', Math.min(i, 5) * 80 + 'ms');
+    });
+  });
   document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 
+  // Marquee runs only on screen
+  const marquee = document.querySelector('.marquee');
+  if (marquee && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    new IntersectionObserver(entries => {
+      entries.forEach(e => marquee.classList.toggle('is-live', e.isIntersecting));
+    }, { threshold: 0.05 }).observe(marquee);
+  } else if (marquee) {
+    marquee.classList.add('is-live');
+  }
+
   // Staggered service cards: delay is cleared after the entrance so hover never lags
-  document.querySelectorAll('.service-card').forEach((card, i) => {
-    const delay = i * 70;
+  document.querySelectorAll('.service-card').forEach((card) => {
+    const siblings = Array.from(card.parentElement.querySelectorAll('.service-card'));
+    const delay = Math.min(siblings.indexOf(card), 5) * 70;
     card.style.transitionDelay = delay + 'ms';
     card.addEventListener('transitionend', function clearDelay(e) {
       if (e.propertyName === 'opacity') {
@@ -149,7 +166,7 @@
       }
     });
   }, { threshold: 0.5 });
-  document.querySelectorAll('.stat-number[data-count]').forEach(el => statObserver.observe(el));
+  document.querySelectorAll('.stat-number[data-count],.stat strong[data-count]').forEach(el => statObserver.observe(el));
 
 
   // ── Prefill contact form from tool results (?from=quiz|calc) ──
