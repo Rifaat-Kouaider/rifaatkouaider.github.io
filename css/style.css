@@ -1864,3 +1864,9 @@ footer {
 .tools-cta a:hover{color:var(--white)}
 .about-more{margin-top:22px;font-size:15px}
 .contact-info .btn{margin-bottom:8px}
+
+/* Foldable / unfolded widths (717-1020): use the width, don't stretch phone layout */
+@media (min-width:600px) and (max-width:768px){.services-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:641px) and (max-width:1020px){.hero-panel{max-width:640px;margin:0 auto;width:100%}}
+@media (horizontal-viewport-segments:2){.container{padding-left:max(24px,env(viewport-segment-left 0 0));padding-right:max(24px,calc(100vw - env(viewport-segment-right 1 0)))}}
+@media (min-width:600px) and (max-width:960px){.ai-grid{grid-template-columns:repeat(2,1fr)}}
