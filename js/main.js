@@ -146,6 +146,76 @@
     updateProgress();
   }
 
+
+  // ── Hero wave: dotted lines converge to node, handoff to scroll rail ──
+  const waveCanvas = document.getElementById('heroWave');
+  if (waveCanvas) {
+    const wctx = waveCanvas.getContext('2d');
+    const heroSection = waveCanvas.closest('.hero');
+    const handoffPath = document.getElementById('heroHandoffPath');
+    const reducedWave = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let WW = 0, WH = 0, wt = 0, waveVisible = true;
+    const node = { x: 0, y: 0 };
+    const sizeWave = () => {
+      const d = Math.min(window.devicePixelRatio || 1, 1.5);
+      const r = heroSection.getBoundingClientRect();
+      WW = r.width; WH = r.height;
+      waveCanvas.width = WW * d; waveCanvas.height = WH * d;
+      wctx.setTransform(d, 0, 0, d, 0, 0);
+      node.x = WW * (WW < 1020 ? 0.72 : 0.80);
+      node.y = WH * (WW < 1020 ? 0.94 : 0.855);
+    };
+    const drawWave = () => {
+      wctx.clearRect(0, 0, WW, WH);
+      const lines = WW < 1020 ? 4 : 7, step = WW < 1020 ? 16 : 13;
+      for (let l = 0; l < lines; l++) {
+        const baseY = WH * (0.52 + l * 0.075), amp = 26 + l * 13, phase = wt * 0.38 + l * 1.15;
+        for (let x = 0; x <= WW; x += step) {
+          const waveY = baseY + Math.sin(x * 0.006 + phase) * amp + Math.sin(x * 0.013 - phase * 1.4) * amp * 0.35;
+          const dx = (x - node.x) / (WW * 0.30);
+          const pull = Math.exp(-dx * dx);
+          const y = waveY + (node.y - waveY) * pull * 0.92;
+          const near = Math.exp(-Math.pow((x - node.x) / (WW * 0.16), 2));
+          const a = 0.22 + 0.5 * near + 0.16 * pull;
+          wctx.beginPath(); wctx.arc(x, y, 1 + 1.7 * near, 0, 7);
+          wctx.fillStyle = near > 0.45 ? 'rgba(120,165,255,' + a + ')' : 'rgba(140,155,185,' + (a * 0.75) + ')';
+          wctx.fill();
+        }
+      }
+      const g = wctx.createRadialGradient(node.x, node.y, 0, node.x, node.y, 70);
+      g.addColorStop(0, 'rgba(27,79,255,.55)'); g.addColorStop(1, 'rgba(27,79,255,0)');
+      wctx.fillStyle = g; wctx.beginPath(); wctx.arc(node.x, node.y, 70, 0, 7); wctx.fill();
+      wctx.strokeStyle = 'rgba(27,79,255,.9)'; wctx.lineWidth = 1.4;
+      wctx.beginPath(); wctx.arc(node.x, node.y, 7 + Math.sin(wt * 2.2) * 1.2, 0, 7); wctx.stroke();
+      wctx.fillStyle = '#7aa5ff'; wctx.beginPath(); wctx.arc(node.x, node.y, 3.4, 0, 7); wctx.fill();
+    };
+    const waveLoop = () => {
+      if (waveVisible && !document.hidden) { wt += 0.016; drawWave(); }
+      requestAnimationFrame(waveLoop);
+    };
+    sizeWave(); drawWave();
+    if (!reducedWave) requestAnimationFrame(waveLoop);
+    new IntersectionObserver(e => { waveVisible = e[0].isIntersecting; }).observe(waveCanvas);
+    const updateHandoff = () => {
+      if (!handoffPath || reducedWave) return;
+      const hr = heroSection.getBoundingClientRect();
+      const rawHp = Math.min(1, Math.max(0, (-hr.top / (hr.height * 0.55) - 0.12) / 0.88));
+      const hp = rawHp * rawHp * (3 - 2 * rawHp); // smoothstep easing
+      const rail = document.getElementById('scrollProgress');
+      const marker = rail ? rail.querySelector('.sp-marker') : null;
+      let rx = window.innerWidth - 16, ry = window.innerHeight / 2;
+      if (marker) { const mr = marker.getBoundingClientRect(); rx = mr.left + 3.5; ry = mr.top + 3.5; }
+      const nx = node.x, ny = hr.top + node.y;
+      const ex = nx + (rx - nx) * hp, ey = ny + (ry - ny) * hp;
+      handoffPath.setAttribute('d', 'M ' + nx + ' ' + ny + ' C ' + (nx + 120) + ' ' + ny + ', ' + (rx - 140) + ' ' + ey + ', ' + ex + ' ' + ey);
+      handoffPath.setAttribute('opacity', hp > 0 && hp < 1 ? Math.sin(hp * Math.PI) * 0.7 : 0);
+      waveCanvas.style.opacity = 1 - hp * 0.75;
+    };
+    window.addEventListener('scroll', updateHandoff, { passive: true });
+    window.addEventListener('resize', () => { sizeWave(); drawWave(); updateHandoff(); }, { passive: true });
+    updateHandoff();
+  }
+
   // ── Animated stat counters ──
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const animateCount = (el) => {

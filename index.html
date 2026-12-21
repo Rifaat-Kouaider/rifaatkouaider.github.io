@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="css/font-awesome/css/font-awesome.min.css">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="css/style.css?v=202612217">
+  <link rel="stylesheet" href="css/style.css?v=202612218">
 
   <!-- Google Analytics (GA4), gated by California privacy choices / GPC -->
   <script>
@@ -338,12 +338,18 @@
   </nav>
 
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"><span class="sp-fill"></span><span class="sp-marker"></span></div>
+  <svg class="hero-handoff" id="heroHandoff" aria-hidden="true"><path id="heroHandoffPath" fill="none" stroke="#1B4FFF" stroke-width="1" opacity="0"/></svg>
 
 
   <!-- ======================================================
        HERO
   ====================================================== -->
   <section id="home" class="hero">
+    <canvas class="hero-wave" id="heroWave" aria-hidden="true"></canvas>
+    <div class="hero-node-label" aria-hidden="true">PRACTICE WORKFLOWS<small>RUNNING</small></div>
+    <div class="hero-flow-card hfc-1" aria-hidden="true"><span class="hfc-k">FRONT DESK</span><b>referral_received.md</b><small>chart created &middot; patient contacted</small></div>
+    <div class="hero-flow-card hfc-2" aria-hidden="true"><span class="hfc-k">BACK OFFICE</span><b>prior_auth.md</b><small>packet assembled &middot; ready for review</small></div>
+    <div class="hero-flow-card hfc-3" aria-hidden="true"><span class="hfc-k">REVENUE CYCLE</span><b>claim_scrub.md</b><small>errors caught &middot; submitted same day</small></div>
     <div class="hero-content hero-grid"><div class="hero-copy">
       <span class="hero-tag">AI for Medical Practices</span>
       <h1>AI that <span class="blue">works</span><br>in a real practice.</h1>
@@ -837,7 +843,7 @@
   </footer>
 
 
-  <script src="js/main.js?v=202612217"></script>
+  <script src="js/main.js?v=202612218"></script>
 
 </body>
 </html>
