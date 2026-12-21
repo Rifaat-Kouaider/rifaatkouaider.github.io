@@ -2061,3 +2061,7 @@ footer{padding-bottom:calc(32px + var(--safe-b))}
 @media (max-width:720px){.stack-grid{grid-template-columns:repeat(2,1fr);padding:16px}.stack-route{display:none}}
 @media (max-width:420px){.stack-tile{padding:22px 6px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){.stack-tile,.stack-route path{animation:none}}
+.privacy-optout-status { font-size: 13px; color: var(--blue); letter-spacing: 0.5px; }
+.privacy-choice-box { border: 1px solid rgba(27,79,255,.45); background: rgba(27,79,255,.08); border-radius: 16px; padding: 24px; margin: 28px 0; }
+.privacy-choice-box .btn { margin: 8px 8px 8px 0; }
+.privacy-choice-note { font-size: 14px; color: var(--gray); }

@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/font-awesome/css/font-awesome.min.css">
-  <link rel="stylesheet" href="css/style.css?v=202612216">
+  <link rel="stylesheet" href="css/style.css?v=202612217">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -84,7 +84,20 @@
         <p>Also, common sense: don't upload anything with patient information in it. A vendor quote shouldn't have any. If it does, redact it first.</p>
 
         <h2>Analytics and cookies</h2>
-        <p>The homepage uses Google Analytics to count visits and see which pages people read. It sets cookies and collects standard usage data under Google's privacy policy. The tool pages don't run analytics. I don't run ads and I don't sell visitor data.</p>
+        <p>The homepage uses Google Analytics to count visits and see which pages people read. It sets first-party cookies with an identifier and collects page, device, browser, and approximate location data. The tool pages don't run analytics. I don't run ads, Google Signals and ad personalization are off, and I don't sell visitor data or share it for cross-context behavioral advertising. If you opt out below, or your browser sends a Global Privacy Control signal, Google Analytics does not load.</p>
+
+        <h2 id="california-privacy-choices">California privacy choices</h2>
+        <p>We follow California privacy standards voluntarily, whether or not the California Consumer Privacy Act (CCPA), as amended by the California Privacy Rights Act (CPRA), currently applies to a business of our size. This section is the notice for California residents.</p>
+        <p><strong>What we collect and why.</strong> In the last 12 months, the categories collected through this site are identifiers and contact information you submit (name, email, practice or organization); commercial or professional information in your message or vendor quote; internet activity from homepage analytics (pages viewed, device and browser information, cookie identifiers, and approximate location); and the contents of messages and quote text you choose to send. Sources are you and your browser. Purposes are replying to you, providing the tools and results you request, operating and securing the site, and measuring homepage use. We do not collect sensitive personal information through this site, and patient information should never be submitted.</p>
+        <p><strong>Disclosure, sale, and sharing.</strong> We disclose information to service providers that operate the site and tools: Formspree, Resend, Cloudflare, Google Analytics, and GitHub, only for the purposes above. We do not sell personal information. We do not share personal information for cross-context behavioral advertising. Because analytics identifiers can be treated broadly under California law, we still provide the opt-out below; using it prevents Google Analytics from loading on this browser.</p>
+        <p><strong>Your rights.</strong> California residents may request to know or access personal information we hold, delete it, correct inaccuracies, opt out of sale or sharing, limit use of sensitive personal information if any is ever collected, and not be discriminated against for exercising these rights. Email <a href="mailto:rifaat@kouaider.com">rifaat@kouaider.com</a> to make a request. We may need to verify your identity before acting on access, deletion, or correction requests; an authorized agent may submit a request with proof of authorization. We aim to confirm receipt within 10 business days and respond within 45 calendar days, with notice if more time is allowed and needed.</p>
+        <div class="privacy-choice-box">
+          <p><strong>Do Not Sell or Share My Personal Information</strong></p>
+          <p data-privacy-status-detail>Checking this browser's privacy choice...</p>
+          <button type="button" class="btn btn-primary" data-privacy-optout>Opt out on this browser</button>
+          <button type="button" class="btn btn-outline" data-privacy-optin hidden>Turn analytics back on</button>
+          <p class="privacy-choice-note">No account or personal information is required. We also honor Global Privacy Control (GPC) browser signals as an opt-out request for this browser.</p>
+        </div>
 
         <h2>Hosting and logs</h2>
         <p>The site is hosted on GitHub Pages. The tools and podcast feed run on Cloudflare Workers. Like any host, they keep standard server logs, including IP addresses, for security and reliability. I use those logs only to keep the tools working and stop abuse, for example rate limiting repeated submissions.</p>
@@ -96,7 +109,7 @@
         <p>Emails you send me, and the notifications the tools send me, stay in my inbox like any other business email. I keep them while they're useful for our conversation and delete them when they're not. Quote text is not kept at all, as described above. If you want something deleted sooner, ask.</p>
 
         <h2>Your choices</h2>
-        <p>Want to know what I have on you, or want it deleted? Email me at <a href="mailto:rifaat@kouaider.com">rifaat@kouaider.com</a> and I'll take care of it. No forms, no runaround.</p>
+        <p>Want to know what we have on you, correct it, or want it deleted? Email us at <a href="mailto:rifaat@kouaider.com">rifaat@kouaider.com</a> and I'll take care of it. No forms, no runaround.</p>
 
         <h2>Changes</h2>
         <p>If a tool starts collecting something new, this page gets updated before or when it ships, and the date at the top changes.</p>
@@ -111,6 +124,7 @@
         <span>&copy; <span id="year">2026</span> Rifaat Kouaider</span>
         <div class="footer-links">
           <a class="footer-text" href="privacy.html">Privacy</a>
+          <a class="footer-text" href="privacy.html#california-privacy-choices">Do Not Sell or Share My Personal Information</a><span class="privacy-optout-status" data-privacy-status hidden></span>
           <a href="https://www.linkedin.com/in/rifaatk/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa fa-linkedin"></i></a>
           <a href="https://github.com/Rifaat-Kouaider" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa fa-github"></i></a>
           <a href="mailto:rifaat@kouaider.com" aria-label="Email"><i class="fa fa-envelope"></i></a>
@@ -119,6 +133,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=202612216"></script>
+  <script src="js/main.js?v=202612217"></script>
 </body>
 </html>

@@ -39,15 +39,36 @@
   <link rel="stylesheet" href="css/font-awesome/css/font-awesome.min.css">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="css/style.css?v=202612216">
+  <link rel="stylesheet" href="css/style.css?v=202612217">
 
-  <!-- Google Analytics (GA4) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YNMH8P6FTJ"></script>
+  <!-- Google Analytics (GA4), gated by California privacy choices / GPC -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-YNMH8P6FTJ');
+    (function () {
+      var optedOut = false;
+      try { optedOut = localStorage.getItem('kouaider_privacy_optout') === '1'; } catch (e) {}
+      var gpc = navigator.globalPrivacyControl === true;
+      window.__kouaiderPrivacyOptOut = optedOut || gpc;
+      window.__kouaiderGpc = gpc;
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: window.__kouaiderPrivacyOptOut ? 'denied' : 'granted'
+      });
+      if (window.__kouaiderPrivacyOptOut) return; // Do not load GA at all after opt-out / GPC.
+      var script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-YNMH8P6FTJ';
+      document.head.appendChild(script);
+      gtag('js', new Date());
+      gtag('config', 'G-YNMH8P6FTJ', {
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+        restricted_data_processing: true
+      });
+    })();
   </script>
   <!-- Structured data -->
   <script type="application/ld+json">
@@ -806,6 +827,7 @@
           <a class="footer-text" href="about.html">About</a>
           <a class="footer-text" href="quote-analyzer.html">Quote Analyzer</a>
           <a class="footer-text" href="privacy.html">Privacy</a>
+          <a class="footer-text" href="privacy.html#california-privacy-choices">Do Not Sell or Share My Personal Information</a><span class="privacy-optout-status" data-privacy-status hidden></span>
           <a href="https://www.linkedin.com/in/rifaatk/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa fa-linkedin"></i></a>
           <a href="https://github.com/Rifaat-Kouaider" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa fa-github"></i></a>
           <a href="mailto:rifaat@kouaider.com" aria-label="Email"><i class="fa fa-envelope"></i></a>
@@ -815,7 +837,7 @@
   </footer>
 
 
-  <script src="js/main.js?v=202612216"></script>
+  <script src="js/main.js?v=202612217"></script>
 
 </body>
 </html>

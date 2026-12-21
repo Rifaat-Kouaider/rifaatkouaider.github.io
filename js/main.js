@@ -303,6 +303,44 @@
     setTimeout(tick, 1750);
   })();
 
+  // ── California privacy choices: Do Not Sell/Share + GPC ──
+  (function () {
+    var key = 'kouaider_privacy_optout';
+    var stored = false;
+    try { stored = localStorage.getItem(key) === '1'; } catch (e) {}
+    var gpc = navigator.globalPrivacyControl === true;
+    var optedOut = stored || gpc;
+    document.querySelectorAll('[data-privacy-status]').forEach(function (el) {
+      if (!optedOut) return;
+      el.hidden = false;
+      el.textContent = 'Opt-Out Request Honored';
+    });
+    var detail = document.querySelector('[data-privacy-status-detail]');
+    var outBtn = document.querySelector('[data-privacy-optout]');
+    var inBtn = document.querySelector('[data-privacy-optin]');
+    if (detail) {
+      detail.textContent = gpc
+        ? 'Opt-Out Request Honored. Your browser sent a Global Privacy Control signal, so Google Analytics is blocked on this browser.'
+        : stored
+          ? 'Opt-Out Request Honored. Google Analytics is blocked on this browser.'
+          : 'You have not opted out on this browser. Google Analytics may run on the homepage.';
+    }
+    if (outBtn) {
+      outBtn.hidden = optedOut;
+      outBtn.addEventListener('click', function () {
+        try { localStorage.setItem(key, '1'); } catch (e) {}
+        window.location.reload();
+      });
+    }
+    if (inBtn) {
+      inBtn.hidden = !stored || gpc;
+      inBtn.addEventListener('click', function () {
+        try { localStorage.removeItem(key); } catch (e) {}
+        window.location.reload();
+      });
+    }
+  })();
+
   // ── Footer year ──
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
