@@ -1,44 +1,33 @@
-# AI & Healthcare IT Consulting for Medical Practices | Kouaider
+# Rifaat Kouaider — Healthcare Technology Product Owner
 
-> Healthcare AI, built and supported by people who know how practices actually run. AI tools consulting for medical practices across the United States: AI phone systems, scheduling, transcription, and admin automation, deployed without touching patient data. Plus the core healthcare IT stack: EMR/EHR, PACS, VOIP, cloud, and network infrastructure. 50+ practices supported; 3 live AI tools on the site, running today.
+> Healthcare Technology Product Owner. I turn clinical and operational problems into systems that get delivered. I lead technology delivery for orthopedic, eye care and dermatology practices at a healthcare technology company providing managed services to medical practices, run steering committees with executives and physicians, plan sprints across seven client organizations, help practices decide what to buy and what to build, and design AI agents that take on real operational work, with the guardrails healthcare needs.
 
-## Services
+## Case studies
 
-- [AI Tools Consulting](https://kouaider.com/#services): Select, deploy, and support AI phone systems, smart scheduling, clinical transcription, admin automation, and practical AI use policies.
-- [AI Adoption Roadmap](https://kouaider.com/#services): A written 12-36 month plan for AI and technology: which moves to make, in what order, what they cost, and what to skip.
-- [EMR Replacement](https://kouaider.com/#services): Structured EMR/EHR migrations that minimize downtime, protect patient data, and ensure staff adoption from day one.
-- [PACS Consulting](https://kouaider.com/#services): Picture Archiving and Communication Systems tailored to imaging workflow and long-term storage requirements.
-- [VOIP Solutions](https://kouaider.com/#services): Scalable, cost-effective VOIP phone systems designed for clinical environments.
-- [Cloud Migration](https://kouaider.com/#services): Secure, phased moves from on-premise infrastructure to the cloud with minimal disruption to daily operations.
-- [Network Infrastructure](https://kouaider.com/#services): Design, installation, and maintenance of robust networks for healthcare environments, from new builds to full overhauls.
-- [Microsoft 365 & Productivity](https://kouaider.com/#services): Microsoft 365 and Google Workspace deployment and management to streamline collaboration across the practice.
-- [Identity Management](https://kouaider.com/#services): User access, credentials, and multi-layer security protocols across the organization.
-- [Vendor Management](https://kouaider.com/#services): Vendor relationships, service contracts, and escalations handled on the practice's behalf.
+- EMR vendor selection for a multi-site orthopedic group: physical therapy EMR for 79 clinicians integrating both ways with ModMed.
+- AI-driven expense reconciliation: more than 75 transactions worth over $500K closed by an AI agent matching Amazon Business invoices to card charges.
+- Cybersecurity incident response: coordinated recovery of a client network of 500+ Windows workstations with forensic evidence intact.
+- Agile delivery across seven clients: 244 stories loaded across six sprints in one planning cycle.
+- Internal product ownership: a product-portfolio app, owned and built with AI coding agents under product-owner review.
+- Build vs. buy: an after-hours on-call app estimated at about $6 a month to run instead of about $1,800, plus AI call routing in testing.
 
-## Live Tools
+## Applied AI
 
-- [Quote Analyzer](https://kouaider.com/quote-analyzer.html): Upload a vendor quote (PDF) and get a plain-English teardown: what each line means, what's overpriced, what's missing, and the red flags. The PDF never leaves the browser as a file.
-- [IT Health Check](https://kouaider.com/it-health-check.html): 7-question assessment giving medical practices an honest read on their technology, with scored tiers and recommendations. Results can be emailed.
-- [Cost of Doing Nothing](https://kouaider.com/roi-calculator.html): ROI calculator estimating what IT friction and downtime cost a practice per year. Runs entirely in the browser.
-- [Ransomware Response Sheet](https://kouaider.com/ransomware-response.html): One-page emergency sheet: the first five calls to make when ransomware hits a practice.
+Agentic workflows in production, AI call routing, HIPAA-aware governance (enterprise plans with a business associate agreement for patient data), AI connectors for transcripts, sprint planning and vendor comparison, and software built by directing AI coding agents.
 
-## Podcast
+## Capabilities
 
-- [Kouaider Briefing](https://worker-1.rifaat-kouaider.workers.dev/feed): Podcast episodes on healthcare technology topics. New episodes are paused for now; the existing episodes remain available.
+Healthcare vendor evaluation and selection; Agile delivery and Scrum product ownership; executive and clinical stakeholder communication; HIPAA-aware systems work; workflow automation and AI agents; healthcare revenue cycle (ModMed, 835 remittance files, Sage and QuickBooks); process improvement (Six Sigma, ITIL).
 
-## About
+## Live tools
 
-Healthcare AI, built and supported by people who know how practices actually run. We select, deploy, and support AI tools for medical practices, on top of the core technology they run on: EMR, PACS, phones, cloud, and network. Vendor-neutral, plain English, and patient data kept out of it unless a signed BAA says otherwise. Founded by Rifaat Kouaider, a computer engineer who has worked inside healthcare technology since 2020, including as a product owner working directly with practices across the United States. More: https://kouaider.com/about.html
+- [Quote Analyzer](https://kouaider.com/quote-analyzer.html): Upload a vendor quote (PDF) and get a plain-English teardown.
+- [IT Health Check](https://kouaider.com/it-health-check.html): 7-question assessment of a practice's technology.
+- [Cost of Doing Nothing](https://kouaider.com/roi-calculator.html): ROI calculator for IT friction and downtime.
+- [Ransomware Response Sheet](https://kouaider.com/ransomware-response.html): One-page emergency sheet: the first five calls to make.
 
 ## Contact
 
-- Book a 20-minute call: https://calendar.app.google/5jmAEC9iNyP2JvKG6
-- Email: rifaat@kouaider.com
 - Contact form: https://kouaider.com/#contact
-- Privacy: https://kouaider.com/privacy.html
 - LinkedIn: https://www.linkedin.com/in/rifaatk/
-- GitHub: https://github.com/Rifaat-Kouaider
-
-## FAQ
-
-Common questions answered at https://kouaider.com/#faq
+- Privacy: https://kouaider.com/privacy.html
