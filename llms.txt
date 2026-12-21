@@ -1,6 +1,6 @@
-# Rifaat Kouaider — AI & Healthcare IT Consulting for Medical Practices
+# AI & Healthcare IT Consulting for Medical Practices | Kouaider
 
-> Healthcare AI, built and supported by people who know how practices actually run. AI tools consulting for medical practices across the United States: AI phone systems, scheduling, transcription, and admin automation, deployed without touching patient data. Plus the core healthcare IT stack: EMR/EHR, PACS, VOIP, cloud, and network infrastructure. 50+ practices supported; 4 live tools on the site.
+> Healthcare AI, built and supported by people who know how practices actually run. AI tools consulting for medical practices across the United States: AI phone systems, scheduling, transcription, and admin automation, deployed without touching patient data. Plus the core healthcare IT stack: EMR/EHR, PACS, VOIP, cloud, and network infrastructure. 50+ practices supported; 3 live AI tools on the site, running today.
 
 ## Services
 
@@ -28,7 +28,7 @@
 
 ## About
 
-Rifaat Kouaider is a Computer Engineer and healthcare technology consultant with over a decade of hands-on experience spanning IT infrastructure, systems engineering, and software product development. As Product Owner at HealthSpaces, he has worked with medical practices across the United States to design, implement, and optimize technology systems.
+Healthcare AI, built and supported by people who know how practices actually run. We select, deploy, and support AI tools for medical practices, on top of the core technology they run on: EMR, PACS, phones, cloud, and network. Vendor-neutral, plain English, and patient data kept out of it unless a signed BAA says otherwise. Founded by Rifaat Kouaider, a computer engineer who has worked inside healthcare technology since 2020, including as a product owner working directly with practices across the United States. More: https://kouaider.com/about.html
 
 ## Contact
 

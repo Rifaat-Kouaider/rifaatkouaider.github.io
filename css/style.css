@@ -1833,3 +1833,12 @@ footer {
   .wf-steps li{opacity:1;border-color:var(--blue)}
   .wf-node polygon{fill:rgba(27,79,255,.22);stroke:var(--blue)}.wf-node circle{fill:var(--blue)}
 }
+
+/* Services-company shift Dec 20 2026 */
+.tool-practice{font-size:14.5px;line-height:1.65;margin-bottom:18px}
+.tool-practice strong{color:var(--blue);font-weight:700}
+.tools-cta{margin-top:40px;text-align:center;font-size:17px;color:var(--gray-light)}
+.tools-cta a{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.tools-cta a:hover{color:var(--white)}
+.about-more{margin-top:22px;font-size:15px}
+.contact-info .btn{margin-bottom:8px}
